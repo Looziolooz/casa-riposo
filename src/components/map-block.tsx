@@ -5,13 +5,15 @@ import { Pin } from "./icons";
 // Mappa statica (tile OpenStreetMap, vedi ASSETS.md) + link a Google Maps.
 // Niente iframe di Google: non carica nulla da terzi finché l'utente non clicca, quindi niente
 // banner cookie solo per la mappa.
-// TODO [DA CONFERMARE: coordinate esatte della struttura] — l'immagine è centrata sul centro di
-// Maida e il segnaposto è indicativo. Con le coordinate (o il link Google Maps della scheda)
-// rigenerare public/mappa/mappa-maida.webp centrata sulla struttura.
-const mapsQuery = encodeURIComponent(`${site.name}, ${site.address}`);
+// Posizione dal Plus Code R9W7+XW Maida (fornito il 2026-12-01): l'immagine public/mappa/mappa-maida.webp
+// è centrata qui, quindi il segnaposto al centro del riquadro cade sulla struttura.
+// "Apri" porta alla scheda Google della residenza (cid dal codice di incorporamento fornito il 2026-12-01);
+// le indicazioni usano le coordinate, perché "Contrada Vallini" non è riconosciuta dai geocoder.
+// Non si incorpora l'iframe di Google: caricherebbe cookie di terzi prima del consenso.
+const mapsPoint = `${site.geo.lat},${site.geo.lng}`;
 export const mapsLinks = {
-  open: `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`,
-  directions: `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}`,
+  open: `https://maps.google.com/?cid=${site.googleCid}`,
+  directions: `https://www.google.com/maps/dir/?api=1&destination=${mapsPoint}`,
 };
 
 /** Riquadro della mappa del walkthrough (sezione "Dove siamo"): tutto il riquadro apre Google Maps. */

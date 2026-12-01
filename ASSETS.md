@@ -44,12 +44,12 @@ I file `mark.svg`, `mark-reverse.svg`, `mark-mono.svg` sono la prima versione se
 
 | File | Sorgente | Licenza |
 |---|---|---|
-| `public/mappa/mappa-maida.webp` (1600×1000) | 28 tile OpenStreetMap standard (`tile.openstreetmap.org`, zoom 15) cucite in un'immagine sola, centro 38.8588, 16.3648 (centro di Maida, da Nominatim) | Dati © OpenStreetMap contributors, ODbL: l'attribuzione «© OpenStreetMap contributors» va mostrata sulla mappa (c'è) |
+| `public/mappa/mappa-maida.webp` (1600×1000) | 35 tile OpenStreetMap standard (`tile.openstreetmap.org`, zoom 15) cucite in un'immagine sola, **centrata sulla struttura**: 38.84744, 16.36481 (Plus Code R9W7+XW Maida, fornito il 2026-12-01; rigenerata lo stesso giorno) | Dati © OpenStreetMap contributors, ODbL: l'attribuzione «© OpenStreetMap contributors» va mostrata sulla mappa (c'è) |
 
-⚠️ **Il segnaposto è indicativo.** Contrada Vallini non è su OpenStreetMap né su altri geocoder pubblici:
-l'immagine è centrata sul paese. Con le coordinate della struttura (o il link Google Maps della sua scheda)
-va rigenerata centrata sul punto giusto. I pulsanti «Apri in Google Maps» e «Indicazioni stradali» cercano
-nome e indirizzo, quindi portano già al posto giusto se la struttura ha una scheda Google.
+Il segnaposto sta al centro del riquadro, quindi cade sulla struttura. Contrada Vallini non è su OpenStreetMap
+né sui geocoder pubblici: per questo i link non cercano l'indirizzo. «Apri in Google Maps» usa la scheda Google
+(cid `0xa851522d89d029c9`), «Indicazioni stradali» le coordinate. ⚠️ Il centro del codice di incorporamento
+di Google (38.84721, 16.36146) **non** è la struttura: cade su una strada 290 m più a ovest.
 Carto basemaps è stato provato e scartato: dal 2026 le tile richiedono una chiave API.
 
 ## Video di presentazione del sito (2026-11-25)
@@ -106,3 +106,12 @@ Paola» e la marca sulla parabola in `facciata-ingresso`, una targa sul muro in 
 `sala-lato-opposto`, `camera-verso-porta`. Mostrano parti che le foto originali non inquadrano, quindi
 inventate dal modello, e contengono targhe «Casa Protetta» che non risultano. Da usare solo se la
 struttura conferma che corrispondono al vero.
+
+## Mappa di profondità dell'apertura (2026-12-01)
+
+| File | Sorgente | Come | Licenza | Uso |
+|---|---|---|---|---|
+| `public/foto/facciata.depth.png` | `public/foto/facciata.webp` (foto reale) | `npx img-auto-parallax-build precompute` (v0.2.1, modello Depth Anything V2 Small, in locale) su una copia PNG della foto; 518×294, 18 KB | modello Apache-2.0, libreria MIT; la mappa è un derivato della foto della struttura | `<img-auto-parallax src-depth>` nell'apertura (`src/components/hero-parallax.tsx`) |
+
+Se cambia la foto dell'apertura, la mappa va rigenerata: il CLI non legge i `.webp`, quindi serve una
+copia `.png` della foto, poi si rinomina l'output in `<foto>.depth.png` accanto all'originale.

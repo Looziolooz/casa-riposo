@@ -5,6 +5,7 @@ import { HomeHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ServicesRow, TeamAccordion } from "@/components/home-parts";
 import { HomeMotion } from "@/components/home-motion";
+import { HeroParallax } from "@/components/hero-parallax";
 import { MapFrame, mapsLinks } from "@/components/map-block";
 import { IArrow, IExternal, IPhone, IPlan, ISeal } from "@/components/icons";
 import { photos, type PhotoId } from "@/lib/photos";
@@ -47,7 +48,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       {/* Apertura */}
       <section id="top" className="h-hero">
-        <Image src={hero.src} alt={ph("facciata")} fill priority sizes="100vw" className="h-hero__img" />
+        <HeroParallax src={hero.src} depth="/foto/facciata.depth.png" alt={ph("facciata")} className="h-hero__img" />
         <div className="h-hero__shade" />
         <HomeHeader />
         <div className="h-hero__body">
@@ -242,7 +243,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
         </section>
 
-        {/* Dove siamo — TODO [DA CONFERMARE: coordinate esatte della struttura], vedi map-block.tsx */}
+        {/* Dove siamo — mappa centrata sulla struttura (Plus Code R9W7+XW), vedi map-block.tsx */}
         <section id="dove" className="r-wrap h-map">
           <div className="h-map__info" data-reveal>
             <h2 className="r-h2">{map("title")}</h2>

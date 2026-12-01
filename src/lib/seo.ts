@@ -24,5 +24,7 @@ export function nursingHomeJsonLd() {
       addressRegion: "CZ",
       addressCountry: "IT",
     },
+    geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
+    hasMap: `https://maps.google.com/?cid=${site.googleCid}`,
   };
 }
