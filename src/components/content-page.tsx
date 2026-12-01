@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { CtaBlock } from "./cta-block";
+import { FocusHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 
 type Item = { title: string; text: string };
 type Section = { heading: string; items: Item[] };
@@ -10,7 +11,6 @@ export async function contentMetadata(locale: string, ns: string): Promise<Metad
   return { title: t("title"), description: t("intro") };
 }
 
-/** Pagina di contenuto: titolo, intro, sezioni a card, nota e CTA. Testi in messages/<locale>.json. */
 export async function ContentPage({ locale, ns }: { locale: string; ns: string }) {
   setRequestLocale(locale);
   const t = await getTranslations(ns);
@@ -18,30 +18,29 @@ export async function ContentPage({ locale, ns }: { locale: string; ns: string }
 
   return (
     <>
-      <section className="mx-auto max-w-6xl px-4 pt-16">
-        <h1 className="text-4xl font-bold text-brand-dark">{t("title")}</h1>
-        <p className="mt-4 max-w-3xl text-lg text-muted">{t("intro")}</p>
-      </section>
-
-      {sections.map((s) => (
-        <section key={s.heading} className="mx-auto max-w-6xl px-4 pt-12">
-          <h2 className="text-2xl font-bold">{s.heading}</h2>
-          <ul className="mt-6 grid gap-4 md:grid-cols-2">
-            {s.items.map((it) => (
-              <li key={it.title} className="rounded-lg border border-black/10 bg-white p-6">
-                <h3 className="text-lg font-bold text-brand-dark">{it.title}</h3>
-                <p className="mt-2 text-muted">{it.text}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-
-      {t.has("note") && (
-        <p className="mx-auto mt-10 max-w-6xl px-4 font-bold">{t("note")}</p>
-      )}
-
-      <CtaBlock />
+      <FocusHeader callButton={false} />
+      <main id="main" className="r-wrap" style={{ padding: "72px 20px 96px" }}>
+        <h1 className="l-h1">{t("title")}</h1>
+        <p className="l-lead">{t("intro")}</p>
+        {/* TODO [DA CONFERMARE: testo da redigere con il consulente privacy] — le voci ancora tra parentesi quadre
+            in messages/it.json non si pubblicano: compaiono qui solo quando hanno il testo vero. */}
+        {sections.map((s) => {
+          const items = s.items.filter((it) => !it.text.startsWith("["));
+          if (items.length === 0) return null;
+          return (
+            <section key={s.heading} className="l-sec">
+              <h2>{s.heading}</h2>
+              {items.map((it) => (
+                <div key={it.title} className="l-item">
+                  <h3>{it.title}</h3>
+                  <p>{it.text}</p>
+                </div>
+              ))}
+            </section>
+          );
+        })}
+      </main>
+      <SiteFooter />
     </>
   );
 }

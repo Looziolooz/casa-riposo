@@ -1,331 +1,102 @@
 {
   "nav": {
-    "home": "Home",
-    "servizi": "Servizi",
-    "personale": "Il personale",
-    "qualita": "La qualità",
-    "iniziative": "Le iniziative",
-    "contatti": "Contatti",
-    "trasparenza": "Trasparenza",
-    "ammissione": "Ammissione",
-    "visite": "Orari di visita",
-    "lavora": "Lavora con noi",
-    "reclami": "Reclami",
+    "skip": "Vai al contenuto",
     "privacy": "Privacy",
-    "cookie": "Cookie",
-    "menu": "Menu",
-    "close": "Chiudi",
-    "call": "Chiama",
-    "skip": "Vai al contenuto"
+    "cookie": "Cookie"
   },
   "footer": {
     "vat": "P.IVA"
   },
-  "placeholder": "Contenuto in preparazione.",
   "cta": {
-    "title": "Vuoi conoscerci?",
-    "text": "Chiamaci o scrivici: ti spieghiamo come funziona l'ingresso e organizziamo una visita della struttura.",
-    "button": "Contattaci"
+    "title": "Venite a conoscerci",
+    "text": "Chiamate, vi spieghiamo come si entra."
   },
   "home": {
-    "eyebrow": "Residenza per anziani a Maida (CZ)",
-    "title": "Cura, attenzione e una casa in cui sentirsi accolti",
-    "intro": "Siamo una residenza socio-sanitaria per persone anziane parzialmente o totalmente non autosufficienti o con decadimento senile. Ogni giorno uniamo assistenza sanitaria qualificata e servizi alberghieri pensati per il benessere.",
-    "cards": [
+    "title": "Ci prendiamo cura di chi amate, ogni giorno, come in famiglia.",
+    "subtitle": "Una casa dove sentirsi accolti, con medici e infermieri ogni giorno.",
+    "ctaPrimary": "Prenota una visita",
+    "ctaSecondary": "Chiamaci",
+    "about": {
+      "title": "Chi siamo",
+      "text": "A Maida, una comunità di medici, infermieri, ospiti e famiglie che lavorano insieme per il benessere di ciascuno."
+    },
+    "who": {
+      "title": "Chi accogliamo",
+      "text": "Persone anziane che hanno bisogno di cure ogni giorno e di una casa dove sentirsi a proprio agio."
+    },
+    "families": {
+      "title": "Al vostro fianco",
+      "text": "Sappiamo che è una scelta importante. Siamo al vostro fianco in ogni passaggio, dal primo colloquio al giorno dell'ingresso.",
+      "text2": "Visite aperte e notizie puntuali: restare vicini fa parte della cura."
+    },
+    "servicesTitle": "Servizi",
+    "services": [
       {
-        "title": "Assistenza sanitaria",
-        "text": "Assistenza medica e infermieristica, riabilitazione e supporto psicologico."
+        "title": "Assistenza ogni giorno",
+        "text": "Medici e infermieri presenti in residenza, ogni giorno."
       },
       {
-        "title": "Servizi alberghieri",
-        "text": "Ristorazione con menu personalizzati, lavanderia e parrucchiere."
+        "title": "Piano di cura su misura",
+        "text": "Per ogni ospite fissiamo obiettivi e attenzioni, insieme alla famiglia."
       },
       {
-        "title": "Animazione sociale",
-        "text": "Attività e momenti di relazione per mantenere vivi interessi e legami."
-      }
-    ],
-    "more": "Scopri i servizi",
-    "qualityTitle": "Qualità certificata",
-    "qualityText": "Lavoriamo secondo un sistema di gestione qualità UNI EN ISO 9001:2015, con protocolli HACCP e nel rispetto delle norme sulla sicurezza (D.Lgs. 81/2008).",
-    "qualityLink": "Approfondisci"
-  },
-  "servizi": {
-    "title": "Servizi",
-    "intro": "Un'assistenza completa, sanitaria e alberghiera, organizzata intorno ai bisogni di ogni ospite.",
-    "sections": [
-      {
-        "heading": "Prestazioni sanitarie e riabilitative",
-        "items": [
-          {
-            "title": "Assistenza medica",
-            "text": "Monitoraggio dello stato di salute sotto la responsabilità del direttore sanitario."
-          },
-          {
-            "title": "Assistenza infermieristica",
-            "text": "Terapie, medicazioni e controlli quotidiani, giorno e notte."
-          },
-          {
-            "title": "Riabilitazione",
-            "text": "Percorsi di fisioterapia per mantenere e recuperare l'autonomia."
-          },
-          {
-            "title": "Supporto psicologico",
-            "text": "Ascolto e sostegno per gli ospiti e per le loro famiglie."
-          }
-        ]
+        "title": "Riabilitazione",
+        "text": "Fisioterapia per mantenere e recuperare autonomia e movimento."
       },
       {
-        "heading": "Servizi alberghieri e animazione",
-        "items": [
-          {
-            "title": "Ristorazione",
-            "text": "Menu personalizzati secondo le esigenze di ciascuno, con orari strutturati."
-          },
-          {
-            "title": "Lavanderia",
-            "text": "Cura della biancheria e degli indumenti degli ospiti."
-          },
-          {
-            "title": "Parrucchiere",
-            "text": "Un servizio interno per sentirsi in ordine e a proprio agio."
-          },
-          {
-            "title": "Animazione sociale",
-            "text": "Attività di gruppo e momenti di socialità durante la settimana."
-          }
-        ]
-      }
-    ]
-  },
-  "personale": {
-    "title": "Il personale",
-    "intro": "Un'équipe multidisciplinare che lavora insieme per la salute e la serenità degli ospiti.",
-    "sections": [
+        "title": "Giornate in compagnia",
+        "text": "Attività con gli educatori per coltivare relazioni e passioni."
+      },
       {
-        "heading": "Le figure professionali",
-        "items": [
-          {
-            "title": "Direttore sanitario",
-            "text": "È responsabile dell'organizzazione sanitaria e della qualità delle cure."
-          },
-          {
-            "title": "Infermieri",
-            "text": "Gestiscono terapie, medicazioni e il monitoraggio quotidiano della salute."
-          },
-          {
-            "title": "Fisioterapisti",
-            "text": "Seguono i percorsi di riabilitazione e il mantenimento della mobilità."
-          },
-          {
-            "title": "Psicologo",
-            "text": "Offre sostegno emotivo agli ospiti e accompagna le famiglie."
-          },
-          {
-            "title": "Educatori",
-            "text": "Progettano le attività di animazione e di stimolazione cognitiva."
-          },
-          {
-            "title": "Assistente sociale",
-            "text": "Cura i rapporti con le famiglie, i servizi del territorio e le pratiche di ingresso."
-          },
-          {
-            "title": "Operatori socio-sanitari (OSS)",
-            "text": "Assistono gli ospiti nella vita di tutti i giorni, con attenzione e rispetto."
-          }
-        ]
-      }
-    ]
-  },
-  "qualita": {
-    "title": "La qualità",
-    "intro": "La qualità dell'assistenza si costruisce con regole chiare, controlli e formazione continua.",
-    "sections": [
+        "title": "Pasti e cura della persona",
+        "text": "Pasti a orari regolari, lavanderia e parrucchiere in struttura."
+      },
       {
-        "heading": "Certificazioni e standard",
-        "items": [
-          {
-            "title": "UNI EN ISO 9001:2015",
-            "text": "Un sistema di gestione qualità che organizza processi, verifiche e miglioramento continuo."
-          },
-          {
-            "title": "Protocolli HACCP",
-            "text": "Procedure di sicurezza alimentare applicate in tutta la ristorazione."
-          },
-          {
-            "title": "Sicurezza sul lavoro",
-            "text": "Organizzazione conforme al D.Lgs. 81/2008, a tutela di ospiti e operatori."
-          }
-        ]
+        "title": "Qualità certificata",
+        "text": "Sistema qualità ISO 9001:2015, che chiunque può verificare."
       }
     ],
-    "note": "La Carta dei Servizi sarà presto disponibile in PDF su questa pagina."
-  },
-  "ammissione": {
-    "title": "Ammissione",
-    "intro": "L'ingresso in struttura può avvenire in due modi. Siamo a disposizione per accompagnarti in ogni passaggio.",
-    "sections": [
-      {
-        "heading": "Modalità di accesso",
-        "items": [
-          {
-            "title": "Tramite ASP (in convenzione)",
-            "text": "La richiesta passa dall'Azienda Sanitaria Provinciale, che gestisce la lista d'attesa per i posti convenzionati."
-          },
-          {
-            "title": "Direttamente con la struttura (privato)",
-            "text": "La richiesta si presenta direttamente a noi, che gestiamo la relativa lista d'attesa."
-          }
-        ]
-      }
-    ],
-    "note": "Per sapere quale percorso è più adatto e quali documenti servono, contattaci."
-  },
-  "iniziative": {
-    "title": "Le iniziative",
-    "intro": "Feste, laboratori e momenti condivisi che scandiscono la vita della residenza.",
-    "sections": [
-      {
-        "heading": "Prossime iniziative",
-        "items": [
-          {
-            "title": "[Titolo iniziativa]",
-            "text": "[Data] · [Breve descrizione dell'evento, da inserire dalla struttura]"
-          },
-          {
-            "title": "[Titolo iniziativa]",
-            "text": "[Data] · [Breve descrizione dell'evento, da inserire dalla struttura]"
-          }
-        ]
-      }
-    ],
-    "note": "Le iniziative saranno aggiornate direttamente dalla struttura."
-  },
-  "contatti": {
-    "title": "Contatti",
-    "intro": "Per informazioni, visite e domande di ammissione siamo a tua disposizione.",
-    "sections": [
-      {
-        "heading": "Recapiti",
-        "items": [
-          {
-            "title": "Indirizzo",
-            "text": "Contrada Vallini, 88025 Maida (CZ)"
-          },
-          {
-            "title": "Telefono",
-            "text": "+39 0968 754280"
-          },
-          {
-            "title": "Email",
-            "text": "casaprotettamaida@gmail.com"
-          },
-          {
-            "title": "PEC",
-            "text": "[Indirizzo PEC da confermare]"
-          },
-          {
-            "title": "Orari della segreteria",
-            "text": "[Giorni e orari da confermare]"
-          }
-        ]
-      }
-    ],
-    "note": "[Qui arriveranno il modulo di contatto, la richiesta di visita e la mappa.]"
-  },
-  "trasparenza": {
-    "title": "Trasparenza",
-    "intro": "Documenti e informazioni sull'organizzazione della residenza.",
-    "sections": [
-      {
-        "heading": "Documenti",
-        "items": [
-          {
-            "title": "Amministrazione trasparente",
-            "text": "[Documenti da pubblicare, PDF]"
-          },
-          {
-            "title": "Organigramma",
-            "text": "[Organigramma della struttura, PDF]"
-          },
-          {
-            "title": "Modello organizzativo",
-            "text": "[Modello organizzativo, PDF]"
-          },
-          {
-            "title": "Liste d'attesa",
-            "text": "[Informazioni sulle liste d'attesa, aggiornate periodicamente]"
-          }
-        ]
-      }
-    ]
-  },
-  "visite": {
-    "title": "Orari di visita",
-    "intro": "Familiari e amici sono sempre benvenuti. Per la serenità di tutti gli ospiti chiediamo di rispettare alcune regole.",
-    "sections": [
-      {
-        "heading": "Orari e regole",
-        "items": [
-          {
-            "title": "Orari di ingresso",
-            "text": "[Fasce orarie da confermare]"
-          },
-          {
-            "title": "Fasce di silenzio",
-            "text": "[Orari di riposo da confermare]"
-          },
-          {
-            "title": "Regolamento interno",
-            "text": "[Regole principali per i visitatori, da confermare]"
-          }
-        ]
-      }
-    ]
-  },
-  "lavora": {
-    "title": "Lavora con noi",
-    "intro": "Cerchiamo persone che vogliano prendersi cura degli altri con professionalità e umanità.",
-    "sections": [
-      {
-        "heading": "Profili ricercati",
-        "items": [
-          {
-            "title": "Infermieri",
-            "text": "[Posizioni aperte da confermare]"
-          },
-          {
-            "title": "Operatori socio-sanitari (OSS)",
-            "text": "[Posizioni aperte da confermare]"
-          },
-          {
-            "title": "Candidatura spontanea",
-            "text": "Puoi inviarci il tuo CV anche se non ci sono posizioni aperte."
-          }
-        ]
-      }
-    ],
-    "note": "[Qui arriverà il modulo per inviare la candidatura con il CV.]"
-  },
-  "reclami": {
-    "title": "Reclami e segnalazioni",
-    "intro": "Le tue segnalazioni ci aiutano a migliorare. Ogni reclamo viene letto e preso in carico.",
-    "sections": [
-      {
-        "heading": "Come funziona",
-        "items": [
-          {
-            "title": "Invio",
-            "text": "Puoi inviare la segnalazione dal modulo, per email o consegnarla in struttura."
-          },
-          {
-            "title": "Presa in carico",
-            "text": "[Tempi di risposta da confermare]"
-          }
-        ]
-      }
-    ],
-    "note": "[Qui arriverà il modulo di segnalazione.] Non inserire informazioni sanitarie nella segnalazione."
+    "more": "Scopri la residenza",
+    "admission": {
+      "title": "Come si entra",
+      "intro": "Sappiamo che è una scelta importante. Vi accompagniamo dal primo colloquio al giorno dell'ingresso.",
+      "steps": [
+        {
+          "title": "Prima telefonata",
+          "text": "Ci raccontate la situazione e vi diciamo cosa serve."
+        },
+        {
+          "title": "Visita",
+          "text": "Venite a vedere camere e spazi, e conoscete chi lavora qui."
+        },
+        {
+          "title": "Domanda",
+          "text": "Con l'ASP o in privato: vi aiutiamo con i documenti."
+        },
+        {
+          "title": "Accoglienza",
+          "text": "I primi giorni li seguiamo da vicino, insieme a voi."
+        }
+      ],
+      "cta": "Scopri come si entra"
+    },
+    "why": {
+      "statement": "Una casa dove sentirsi accolti, con medici e infermieri ogni giorno. Ci prendiamo cura di chi amate, come in famiglia.",
+      "points": [
+        {
+          "title": "Più di un reparto",
+          "text": "Oltre alle terapie ci sono i pasti, le attività con gli educatori, il parrucchiere."
+        },
+        {
+          "title": "Più dell'assistenza a casa",
+          "text": "Medici, infermieri e fisioterapisti ci sono ogni giorno, nello stesso posto."
+        },
+        {
+          "title": "Qualità verificabile",
+          "text": "Certificazione ISO 9001:2015, e potete visitare la residenza prima di scegliere."
+        }
+      ]
+    }
   },
   "privacy": {
     "title": "Privacy",
@@ -372,5 +143,160 @@
         ]
       }
     ]
+  },
+  "map": {
+    "title": "Dove siamo",
+    "open": "Apri in Google Maps",
+    "directions": "Indicazioni stradali",
+    "alt": "Mappa di Maida con la posizione della residenza"
+  },
+  "photos": {
+    "facciata": "La facciata della residenza con l’insegna Casa Protetta S. Francesco di Paola",
+    "sala-pranzo": "La sala da pranzo, con i tavoli apparecchiati e le finestre sul verde",
+    "cortile": "Il cortile e l’edificio giallo con i balconi",
+    "camera": "Una camera doppia, luminosa, con scrivania e finestra sul giardino",
+    "facciata-ingresso": "L’ingresso della residenza, con l’insegna e la scala esterna",
+    "facciata-ala": "La residenza vista dal piazzale, con l’ala lunga e i balconi",
+    "facciata-verticale": "L’angolo dell’edificio con l’insegna della residenza",
+    "cortile-vista": "Il cortile della residenza, con la vista sulle colline",
+    "ingresso-ortensie": "La porta d’ingresso a vetri, con un vaso di ortensie accanto",
+    "sala-tavola": "Un tavolo apparecchiato nella sala da pranzo, con i fiori al centro",
+    "sala-verticale": "La sala da pranzo, con un tavolo apparecchiato e le finestre",
+    "camera-finestra": "Un letto della camera, accanto alla finestra sul giardino",
+    "camera-scrivania": "La scrivania con il televisore, in camera"
+  },
+  "ui": {
+    "open": "Apri il menu",
+    "close": "Chiudi il menu",
+    "back": "Torna alla home",
+    "call": "Chiama",
+    "callUs": "Chiamaci",
+    "book": "Prenota una visita",
+    "info": "Richiedi informazioni",
+    "howTo": "Scopri come si entra",
+    "more": "Scopri la residenza",
+    "homeLink": "torna alla home",
+    "homeNav": {
+      "about": "Chi siamo",
+      "services": "Servizi",
+      "admission": "Come si entra",
+      "team": "L’équipe",
+      "work": "Lavora con noi",
+      "contacts": "Contatti"
+    },
+    "facts": [
+      {
+        "dt": "Dove siamo",
+        "dd": "Contrada Vallini, Maida (CZ)"
+      },
+      {
+        "dt": "Come si entra",
+        "dd": "Con l’ASP o in privato"
+      },
+      {
+        "dt": "Qualità",
+        "dd": "Sistema certificato ISO 9001:2015"
+      }
+    ],
+    "sign": "Casa protetta San Francesco di Paola, Contrada Vallini, Maida",
+    "swipe": "Scorrete di lato →",
+    "team": {
+      "title": "L’équipe",
+      "intro": "Sette professioni intorno a ogni ospite. Toccate un ritratto per vedere il ruolo.",
+      "introShort": "Sette professioni intorno a ogni ospite.",
+      "note": "Ritratti dimostrativi: andranno sostituiti con foto del personale, con il suo consenso.",
+      "noteShort": "Ritratti dimostrativi, da sostituire con foto del personale.",
+      "people": [
+        {
+          "role": "Direttore sanitario",
+          "what": "Coordina l’équipe e i piani di cura"
+        },
+        {
+          "role": "Infermieri",
+          "what": "Terapie e controlli ogni giorno"
+        },
+        {
+          "role": "Fisioterapisti",
+          "what": "Riabilitazione e movimento"
+        },
+        {
+          "role": "Psicologo",
+          "what": "Per gli ospiti e le famiglie"
+        },
+        {
+          "role": "Educatori",
+          "what": "Attività e giornate in compagnia"
+        },
+        {
+          "role": "Assistente sociale",
+          "what": "Pratiche e rapporti con le famiglie"
+        },
+        {
+          "role": "Operatori socio-sanitari",
+          "what": "Accanto agli ospiti, ogni giorno"
+        }
+      ]
+    },
+    "why": "Perché sceglierci",
+    "map": {
+      "info": "Per informazioni:",
+      "place": "Residenza San Francesco di Paola",
+      "placeSub": "Contrada Vallini, Maida",
+      "aria": "Apri la mappa in Google Maps"
+    },
+    "footer": {
+      "contacts": "Contatti",
+      "work": "Lavora con noi",
+      "residence": "La residenza",
+      "workText": "Cerchiamo infermieri e OSS che vogliono lavorare in una comunità dove ogni ospite è conosciuto per nome."
+    },
+    "visit": {
+      "title": "Prenota una visita",
+      "lead": "Lasciate un recapito: vi richiamiamo per fissare il giorno. Venite a vedere camere e spazi, e conoscete chi lavora qui.",
+      "formTitle": "Vi richiamiamo noi",
+      "health": "Non scrivete qui informazioni sulla salute: ne parliamo a voce.",
+      "name": "Nome e cognome",
+      "namePh": "Maria Rossi",
+      "phone": "Telefono",
+      "phonePh": "333 123 4567",
+      "when": "Quando preferite essere richiamati",
+      "slots": [
+        "Mattina",
+        "Pomeriggio",
+        "Indifferente"
+      ],
+      "consent": "Ho letto l’informativa privacy e accetto di essere ricontattato.",
+      "submit": "Richiedi la visita",
+      "callNow": "Preferite parlare subito?",
+      "callNowLink": "Chiamate lo 0968 754280",
+      "steps": [
+        {
+          "t": "1 · Prima telefonata",
+          "d": "Ci raccontate la situazione."
+        },
+        {
+          "t": "2 · Visita",
+          "d": "Siete qui."
+        },
+        {
+          "t": "3 · Domanda",
+          "d": "Con l’ASP o in privato."
+        },
+        {
+          "t": "4 · Accoglienza",
+          "d": "Insieme a voi."
+        }
+      ],
+      "errName": "Scrivete nome e cognome.",
+      "errPhone": "Scrivete un numero di telefono valido.",
+      "errConsent": "Per richiamarvi ci serve il vostro consenso."
+    },
+    "thanks": {
+      "title": "Grazie, vi richiamiamo noi",
+      "text": "Abbiamo ricevuto la richiesta. Vi telefoniamo per fissare il giorno della visita, nella fascia oraria che avete scelto.",
+      "where": "Dove",
+      "any": "Per qualsiasi cosa",
+      "slot": "Fascia scelta"
+    }
   }
 }

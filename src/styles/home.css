@@ -1,0 +1,1113 @@
+/* Home: Main.dc.html (desktop) e Mobile-Home.dc.html (mobile) del walkthrough. */
+
+/* ── Testata sopra la foto ─────────────────────────────── */
+.h-head {
+  position: relative;
+  z-index: 10; /* sopra il testo dell'apertura, così il menu mobile lo copre */
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 22px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+}
+.h-head__logo {
+  display: flex;
+  margin-right: auto;
+}
+.h-head__logo img {
+  height: 54px;
+  width: auto;
+  display: block;
+}
+.h-head__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  font-weight: 700;
+  font-size: 17px;
+}
+.r-page .h-head__nav a {
+  color: #ffffff;
+  text-decoration: none;
+}
+.r-page .h-head__nav a:hover {
+  color: #9eddb6;
+}
+.r-page .h-head__cta {
+  min-height: 48px;
+  padding: 0 22px;
+  font-size: 17px;
+}
+.r-page .h-burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 1.5px solid #ffffff;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+.r-page .h-head__lang {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+/* ── Apertura ──────────────────────────────────────────── */
+.h-hero {
+  position: relative;
+  height: 880px;
+  overflow: hidden;
+  background: #0f2b21;
+  color: #ffffff;
+}
+.h-hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.h-hero__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 30, 22, 0.6) 0%,
+    rgba(10, 30, 22, 0) 24%,
+    rgba(10, 30, 22, 0.05) 45%,
+    rgba(10, 30, 22, 0.82) 100%
+  );
+}
+.h-hero__body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding-bottom: 150px;
+}
+.h-hero h1 {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: clamp(48px, 5.6cqi, 96px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  max-width: 15ch;
+}
+.h-hero__row {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 48px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.h-hero__sub {
+  margin: 0;
+  max-width: 40ch;
+  font-size: 22px;
+  color: #e3efe7;
+}
+.h-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+.r-page .h-hero__ctas .r-btn {
+  min-height: 58px;
+}
+.r-page .h-hero__ctas .r-btn--white {
+  padding: 0 26px 0 30px;
+}
+
+/* ── Tre dati in una card ──────────────────────────────── */
+.h-facts {
+  position: relative;
+  z-index: 5;
+  margin-top: -72px;
+}
+.h-facts dl {
+  margin: 0;
+  background: #ffffff;
+  border-radius: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  overflow: hidden;
+}
+.h-facts dl > div {
+  padding: 30px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-right: 1px solid #d5e8dc;
+}
+.h-facts dl > div:last-child {
+  border-right: 0;
+}
+.h-facts dt {
+  font-weight: 700;
+  color: #0d7045;
+  font-size: 16px;
+}
+.h-facts dd {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+/* ── Chi siamo ─────────────────────────────────────────── */
+.h-about {
+  padding-top: 140px;
+  padding-bottom: 120px;
+}
+.h-about__text {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: clamp(32px, 3.6cqi, 58px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  max-width: 24ch;
+}
+.h-about__sign {
+  margin-top: 36px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #44564b;
+}
+.h-about__sign img {
+  width: 44px;
+  height: 44px;
+  display: block;
+  flex: none;
+}
+
+/* ── Chi accogliamo + Al vostro fianco ─────────────────── */
+.h-duo {
+  padding-bottom: 140px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 24px;
+}
+.h-duo article {
+  border-radius: 28px;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.h-duo h2 {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 40px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.h-duo p {
+  margin: 0;
+}
+.h-duo__light {
+  background: #eef4f0;
+}
+.h-duo__light p {
+  color: #44564b;
+  max-width: 42ch;
+}
+.h-duo__green {
+  background: #0d7045;
+  color: #ffffff;
+}
+.h-duo__green p {
+  color: #e3efe7;
+  max-width: 44ch;
+}
+.h-duo__green p.h-duo__strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* ── Servizi, riga che scorre di lato ──────────────────── */
+.h-serv {
+  background: #0f2b21;
+  color: #ffffff;
+  padding-bottom: 80px;
+}
+.h-serv__head {
+  padding-top: 100px;
+  padding-bottom: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 48px;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.r-page .h-serv__more {
+  color: #9eddb6;
+  font-weight: 700;
+  text-underline-offset: 6px;
+}
+.r-page .h-serv__more:hover {
+  color: #ffffff;
+}
+.h-serv__swipe {
+  font-size: 14px;
+  color: #c7ddd0;
+}
+.h-serv__scroller {
+  overflow-x: auto;
+  padding: 0 20px 24px;
+  scrollbar-width: none;
+}
+.h-serv__scroller::-webkit-scrollbar {
+  display: none;
+}
+.h-serv__row {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  padding-left: max(0px, calc((100cqi - 1320px) / 2));
+}
+.h-card {
+  width: 380px;
+  flex: none;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #163a2d;
+}
+.h-card--green {
+  background: #0d7045;
+}
+.h-card__media {
+  display: block;
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+}
+.h-card__icon {
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d5e8dc;
+}
+.h-card__icon svg {
+  width: 112px;
+  height: 112px;
+}
+.h-card__body {
+  padding: 26px 28px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.h-card h3 {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+.h-card p {
+  margin: 0;
+  color: #c7ddd0;
+  font-size: 17px;
+}
+.h-card--green p {
+  color: #e3efe7;
+}
+.h-serv__track {
+  margin-top: 16px;
+}
+.h-serv__track > div {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+.h-serv__knob {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: #9eddb6;
+  border-radius: 3px;
+}
+
+/* ── Come si entra, card impilate ──────────────────────── */
+.h-adm {
+  padding-top: 150px;
+  padding-bottom: 150px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 64px;
+}
+.h-adm__intro {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+.h-adm__intro p {
+  margin: 22px 0 0;
+  color: #44564b;
+  max-width: 40ch;
+}
+.h-adm__ctas {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.h-adm ol {
+  flex: 1.2 1 520px;
+  min-width: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.h-step {
+  border-radius: 28px;
+  padding: 40px;
+  min-height: 290px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  transform-origin: 50% 0;
+}
+.h-step + .h-step {
+  margin-top: -190px;
+}
+.h-step:nth-child(1) {
+  background: #eef4f0;
+  transform: scale(0.94);
+}
+.h-step:nth-child(2) {
+  background: #d5e8dc;
+  transform: scale(0.96);
+}
+.h-step:nth-child(3) {
+  background: #0d7045;
+  color: #ffffff;
+  transform: scale(0.98);
+}
+.h-step:nth-child(4) {
+  background: #0f2b21;
+  color: #ffffff;
+}
+.h-step__n {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 80px;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+}
+.h-step h3 {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 38px;
+  letter-spacing: -0.02em;
+}
+.h-step p {
+  margin: 10px 0 0;
+  font-size: 18px;
+  max-width: 40ch;
+}
+
+/* ── L'équipe, ritratti a fisarmonica ──────────────────── */
+.h-team {
+  padding-bottom: 150px;
+}
+.h-team__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 48px;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+}
+.h-team__head p {
+  margin: 0;
+  max-width: 40ch;
+  color: #44564b;
+}
+.h-team__row {
+  display: flex;
+  gap: 12px;
+  height: 560px;
+}
+.h-team__item {
+  position: relative;
+  min-width: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: #eef4f0;
+  font: inherit;
+  flex: 1 1 0;
+  filter: saturate(0.7);
+  transition:
+    flex-grow 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.4s;
+}
+.h-team__item[aria-pressed="true"] {
+  flex: 4.2 1 0;
+  filter: none;
+}
+.h-team__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.h-team__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 30, 22, 0) 50%, rgba(10, 30, 22, 0.85));
+}
+.h-team__on {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 20px;
+  text-align: left;
+  color: #ffffff;
+}
+.h-team__on b {
+  display: block;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.h-team__on span {
+  font-size: 17px;
+  color: #d5e8dc;
+}
+.h-team__off {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 15px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.h-team__note {
+  margin: 16px 0 0;
+  color: #44564b;
+  font-size: 16px;
+}
+.h-team__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 12px;
+  width: max-content;
+}
+.h-team__list li {
+  position: relative;
+  width: 210px;
+  height: 290px;
+  border-radius: 20px;
+  overflow: hidden;
+  flex: none;
+  background: #eef4f0;
+}
+.h-team__list .h-team__shade {
+  background: linear-gradient(180deg, rgba(10, 30, 22, 0) 45%, rgba(10, 30, 22, 0.88));
+}
+.h-team__cap {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  color: #ffffff;
+}
+.h-team__cap b {
+  display: block;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.15;
+}
+.h-team__cap span {
+  font-size: 14px;
+  color: #d5e8dc;
+  line-height: 1.35;
+  display: block;
+}
+
+/* ── Perché sceglierci ─────────────────────────────────── */
+.h-why {
+  background: #eef4f0;
+  padding: 120px 0;
+}
+.h-why__text {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: clamp(32px, 3.4cqi, 54px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  max-width: 26ch;
+}
+.h-why__text span + span {
+  color: #0d7045;
+}
+.h-why ul {
+  list-style: none;
+  margin: 56px 0 0;
+  padding: 0;
+}
+.h-why li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 48px;
+  padding: 28px 0;
+  border-top: 1px solid #0d7045;
+  align-items: baseline;
+}
+.h-why li:last-child {
+  border-bottom: 1px solid #0d7045;
+}
+.h-why li b {
+  flex: 1 1 340px;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 36px;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.h-why li span {
+  flex: 1 1 340px;
+  color: #44564b;
+}
+
+/* ── Dove siamo ────────────────────────────────────────── */
+.h-map {
+  padding-top: 150px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: stretch;
+}
+.h-map__info {
+  flex: 0.8 1 360px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  justify-content: center;
+}
+.h-map__addr {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.2;
+}
+.h-map__phone {
+  margin: 0;
+  color: #44564b;
+}
+.h-map__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+.r-page .h-map__frame {
+  position: relative;
+  display: block;
+  flex: 1.2 1 520px;
+  min-width: 0;
+  height: 560px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #f2efe9;
+}
+.h-map__frame img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1600px;
+  height: 1000px;
+  max-width: none;
+  margin: -500px 0 0 -800px;
+}
+.h-map__bubble {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -112px);
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-size: 16px;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: #0e1a13;
+}
+.h-map__bubble b {
+  display: block;
+  font-size: 17px;
+}
+.h-map__pin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 58px;
+  margin: -58px 0 0 -23px;
+}
+.h-map__attr {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #333333;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+/* ── Venite a conoscerci ───────────────────────────────── */
+.h-visit {
+  padding-top: 150px;
+  padding-bottom: 150px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.h-visit__img {
+  flex: 1.15 1 520px;
+  min-width: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  height: 620px;
+}
+.h-visit__img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.h-visit__card {
+  flex: 0.85 1 380px;
+  min-width: 0;
+  margin-left: min(0px, max(-80px, calc(960px - 100cqi)));
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  border-radius: 26px;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.h-visit__card h2 {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 52px;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.h-visit__card > p {
+  margin: 0;
+  color: #44564b;
+  font-size: 21px;
+}
+.h-visit__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+.r-page .h-visit__btns .r-btn--green {
+  padding: 0 26px 0 28px;
+}
+.h-visit__contact {
+  margin-top: 10px;
+  padding-top: 18px;
+  border-top: 1px solid #d5e8dc;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #44564b;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.h-visit__contact b {
+  color: #0e1a13;
+}
+
+/* ── Mobile (Mobile-Home.dc.html) ──────────────────────── */
+@media (max-width: 767px) {
+  .h-head {
+    padding: 14px 16px;
+    gap: 12px;
+    flex-wrap: nowrap;
+  }
+  .h-head__logo img {
+    height: 44px;
+  }
+  .h-hero {
+    height: 760px;
+  }
+  .h-hero__shade {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 30, 22, 0.65) 0%,
+      rgba(10, 30, 22, 0) 22%,
+      rgba(10, 30, 22, 0.1) 42%,
+      rgba(10, 30, 22, 0.9) 100%
+    );
+  }
+  .h-hero__body {
+    padding-bottom: 28px;
+  }
+  .h-hero h1 {
+    font-size: 40px;
+    line-height: 1.04;
+  }
+  .h-hero__row {
+    margin-top: 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .h-hero__sub {
+    font-size: 18px;
+  }
+  .h-hero__ctas {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .r-page .h-hero__ctas .r-btn {
+    min-height: 56px;
+  }
+
+  .h-facts {
+    margin-top: 0;
+  }
+  .h-facts .r-wrap {
+    padding-top: 8px;
+  }
+  .h-facts dl {
+    display: flex;
+    flex-direction: column;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .h-facts dl > div {
+    padding: 18px 0;
+    gap: 0;
+    border-right: 0;
+    border-bottom: 1px solid #d5e8dc;
+  }
+  .h-facts dl > div:last-child {
+    border-bottom: 0;
+  }
+  .h-facts dt {
+    font-size: 15px;
+  }
+  .h-facts dd {
+    font-size: 21px;
+  }
+
+  .h-about {
+    padding-top: 64px;
+    padding-bottom: 56px;
+  }
+  .h-about__text {
+    font-size: 30px;
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+  }
+  .h-about__sign {
+    margin-top: 24px;
+    gap: 12px;
+    font-size: 16px;
+  }
+  .h-about__sign img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .h-duo {
+    padding-bottom: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .h-duo article {
+    border-radius: 24px;
+    padding: 28px;
+    gap: 10px;
+  }
+  .h-duo h2 {
+    font-size: 30px;
+  }
+
+  .h-serv {
+    padding: 56px 0 48px;
+  }
+  .h-serv__head {
+    padding-top: 0;
+    padding-bottom: 24px;
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+  .h-serv__scroller {
+    padding: 0 16px 8px;
+  }
+  .h-serv__row {
+    gap: 14px;
+    padding-left: 0;
+  }
+  .h-card {
+    width: 290px;
+    border-radius: 20px;
+  }
+  .h-card__media,
+  .h-card__icon {
+    height: 280px;
+  }
+  .h-card__icon svg {
+    width: 96px;
+    height: 96px;
+  }
+  .h-card__body {
+    padding: 20px 22px 24px;
+    gap: 6px;
+  }
+  .h-card h3 {
+    font-size: 24px;
+  }
+  .h-card p {
+    font-size: 16px;
+  }
+  .h-serv__track {
+    margin-top: 0;
+    padding-top: 20px;
+  }
+
+  .h-adm {
+    padding-top: 64px;
+    padding-bottom: 64px;
+    display: block;
+  }
+  .h-adm__intro p {
+    margin-top: 16px;
+  }
+  .h-adm ol {
+    margin-top: 28px;
+    gap: 12px;
+  }
+  .h-step,
+  .h-step:nth-child(n) {
+    border-radius: 22px;
+    padding: 26px;
+    min-height: 0;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 18px;
+    transform: none;
+    box-shadow: none;
+  }
+  .h-step + .h-step {
+    margin-top: 0;
+  }
+  .h-step__n {
+    font-size: 48px;
+    line-height: 0.85;
+    flex: none;
+    width: 32px;
+  }
+  .h-step h3 {
+    font-size: 24px;
+    letter-spacing: 0;
+  }
+  .h-step p {
+    margin-top: 4px;
+    font-size: 16px;
+  }
+  .h-adm__mcta {
+    margin-top: 22px;
+  }
+
+  .h-team {
+    padding-bottom: 64px;
+  }
+  .h-team .r-wrap {
+    padding: 0;
+  }
+  .h-team__head {
+    display: block;
+    padding: 0 16px 22px;
+    margin-bottom: 0;
+  }
+  .h-team__head p {
+    margin-top: 14px;
+  }
+  .h-team__scroller {
+    overflow-x: auto;
+    padding: 0 16px 8px;
+  }
+  .h-team__note {
+    margin: 12px 16px 0;
+    font-size: 14px;
+  }
+
+  .h-why {
+    padding: 56px 0;
+  }
+  .h-why__text {
+    font-size: 28px;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+  .h-why ul {
+    margin-top: 32px;
+  }
+  .h-why li {
+    display: block;
+    padding: 20px 0;
+  }
+  .h-why li b {
+    display: block;
+    font-size: 24px;
+    letter-spacing: 0;
+  }
+  .h-why li span {
+    font-size: 17px;
+  }
+
+  .h-map {
+    padding-top: 56px;
+    padding-bottom: 8px;
+    display: block;
+  }
+  .h-map__info {
+    display: block;
+  }
+  .h-map__addr {
+    margin-top: 14px;
+    font-size: 24px;
+  }
+  .r-page .h-map__frame {
+    height: 340px;
+    margin-top: 22px;
+    border-radius: 24px;
+  }
+  .h-map__pin {
+    width: 40px;
+    height: 50px;
+    margin: -50px 0 0 -20px;
+  }
+  .h-map__attr {
+    right: 8px;
+    bottom: 6px;
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+  .h-map__mbtns {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .h-visit {
+    padding-top: 56px;
+    padding-bottom: 64px;
+    display: block;
+  }
+  .h-visit__img {
+    border-radius: 24px;
+    height: 260px;
+  }
+  .h-visit__card {
+    margin-left: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    gap: 0;
+    background: transparent;
+  }
+  .h-visit__card h2 {
+    margin-top: 28px;
+    font-size: 38px;
+  }
+  .h-visit__card > p {
+    margin-top: 10px;
+    font-size: 18px;
+  }
+  .h-visit__btns {
+    margin-top: 22px;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* Inquadratura della facciata: l'insegna resta visibile anche nel taglio verticale */
+.h-hero__img {
+  object-position: center 45%;
+}
+@media (max-width: 767px) {
+  .h-hero__img {
+    object-position: 76% 50%;
+  }
+}
+
+/* Le card impilate: ognuna sopra la precedente (lo scale crea un contesto di sovrapposizione,
+   quindi l'ordine va fissato, altrimenti la n.4 senza scale finisce sotto la n.3) */
+.h-step {
+  position: relative;
+}
+.h-step:nth-child(1) { z-index: 1; }
+.h-step:nth-child(2) { z-index: 2; }
+.h-step:nth-child(3) { z-index: 3; }
+.h-step:nth-child(4) { z-index: 4; }
+
+/* Servizi con GSAP (desktop): la riga si muove con lo scroll, quindi niente scorrimento manuale */
+.h-serv.is-pinned .h-serv__scroller {
+  overflow: hidden;
+}

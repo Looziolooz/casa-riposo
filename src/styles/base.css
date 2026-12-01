@@ -1,0 +1,144 @@
+/* Base del sito, trascritta dal walkthrough (canvas "Residenza San Francesco — Walkthrough", v14).
+   Valori in px come nelle artboard: desktop = Main.dc.html (1440), mobile = Mobile-Home.dc.html (390).
+   Sotto i 768px valgono le misure della versione mobile. */
+
+.r-page {
+  /* Niente container-type qui: renderebbe .r-page il riferimento degli elementi fissi (menu mobile).
+     Le unità cqi del walkthrough, senza contenitore, valgono come la larghezza della finestra. */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 19px;
+  line-height: 1.6;
+  color: #0e1a13;
+  background: #ffffff;
+}
+.r-page a {
+  color: #0d7045;
+}
+.r-page a:hover {
+  color: #0a5534;
+}
+.r-page h1,
+.r-page h2,
+.r-page h3 {
+  text-wrap: balance;
+}
+.r-display {
+  font-family: var(--font-display), sans-serif;
+}
+.r-wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .r-only-m {
+    display: none !important;
+  }
+}
+
+/* Pulsanti a pillola */
+.r-page .r-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.r-page .r-btn--green {
+  background: #0d7045;
+  color: #ffffff;
+}
+.r-page .r-btn--green:hover {
+  background: #0a5534;
+  color: #ffffff;
+}
+.r-page .r-btn--line {
+  border: 1.5px solid #0d7045;
+  color: #0d7045;
+}
+.r-page .r-btn--line:hover {
+  background: #eef4f0;
+  color: #0a5534;
+}
+.r-page .r-btn--white {
+  background: #ffffff;
+  color: #0f2b21;
+}
+.r-page .r-btn--white:hover {
+  background: #eef4f0;
+  color: #0f2b21;
+}
+.r-page .r-btn--ghost {
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  color: #ffffff;
+}
+.r-page .r-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+.r-ico {
+  flex: none;
+}
+
+/* Etichetta verde sopra i titoli ("Chi siamo", "Perché sceglierci") */
+.r-label {
+  margin: 0 0 28px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0d7045;
+  letter-spacing: 0.02em;
+}
+/* Titolo di sezione grande */
+.r-h2 {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: clamp(42px, 4.6cqi, 86px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+.r-shadow {
+  box-shadow:
+    0 2px 4px rgba(14, 26, 19, 0.05),
+    0 30px 60px -30px rgba(14, 26, 19, 0.35);
+}
+
+@media (max-width: 767px) {
+  .r-page {
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  .r-wrap {
+    padding: 0 16px;
+  }
+  .r-only-d {
+    display: none !important;
+  }
+  .r-page .r-btn--block-m {
+    display: flex;
+    width: 100%;
+    padding: 0 20px;
+  }
+  .r-label {
+    margin-bottom: 16px;
+    font-size: 15px;
+  }
+  .r-h2 {
+    font-size: 42px;
+    line-height: 1;
+  }
+}

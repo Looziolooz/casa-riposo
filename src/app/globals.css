@@ -1,15 +1,36 @@
 @import "tailwindcss";
+@import "../styles/base.css";
+@import "../styles/home.css";
+@import "../styles/shell.css";
+@import "../styles/inner.css";
 
-/* Palette provvisoria: da sostituire con l'identita visiva del cliente. */
+/* Identità visiva: palette della Creative Direction (PDF "Casa di riposo San Francesco di Paola")
+   e misure del walkthrough approvato. Gli stili delle pagine sono in src/styles/. */
 @theme {
-  --color-brand: #2f5d62;
-  --color-brand-dark: #1f4044;
-  --color-surface: #faf8f4;
-  --color-ink: #1f2328;
-  --color-muted: #5b6168;
+  --color-verde: #0d7045;
+  --color-bosco: #0f2b21;
+  --color-calce: #f4f7f4;
+  --color-salvia: #d5e8dc;
+  --color-nebbia: #eef4f0;
+  --color-menta: #9eddb6;
+  --color-ink: #0e1a13;
+  --color-ink-2: #44564b;
+
+  /* alias usati dal codice esistente */
+  --color-brand: #0d7045;
+  --color-brand-dark: #0f2b21;
+  --color-surface: #ffffff;
+  --color-muted: #44564b;
+
   --font-sans: var(--font-body), system-ui, sans-serif;
 }
 
-html { font-size: 112.5%; } /* 18px: pubblico anziano */
-body { background: var(--color-surface); color: var(--color-ink); }
-:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--color-ink);
+}
+:focus-visible {
+  outline: 3px solid var(--color-verde);
+  outline-offset: 2px;
+}

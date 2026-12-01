@@ -1,50 +1,304 @@
+import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { CtaBlock } from "@/components/cta-block";
+import { HomeHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { ServicesRow, TeamAccordion } from "@/components/home-parts";
+import { HomeMotion } from "@/components/home-motion";
+import { MapFrame, mapsLinks } from "@/components/map-block";
+import { IArrow, IExternal, IPhone, IPlan, ISeal } from "@/components/icons";
+import { photos, type PhotoId } from "@/lib/photos";
+import { splitSentence } from "@/lib/split";
+import { site } from "@/lib/site";
 
-type Card = { title: string; text: string };
+type Item = { title: string; text: string };
+type Fact = { dt: string; dd: string };
+type Role = { role: string; what: string };
 
+// Foto delle card dei servizi: foto reali della residenza e nuove inquadrature (ASSETS.md).
+// Le card senza foto hanno l'icona, come nel walkthrough.
+const servicePhotos: (PhotoId | null)[] = ["camera-finestra", null, "cortile-vista", "sala-pranzo", "sala-tavola", null];
+
+// TODO [DA CONFERMARE: foto del personale] — ritratti dimostrativi generati (public/placeholder),
+// da sostituire con foto vere del personale, con il loro consenso. L'avviso sotto i ritratti resta finché ci sono.
+const portraits = ["p_dir", "p_inf", "p_fis", "p_psi", "p_edu", "p_soc", "p_oss"];
+
+// Testi approvati: COPY.md. I segnaposto [DA CONFERMARE] restano qui come TODO e non vanno pubblicati.
+// Struttura e misure: walkthrough approvato (Main.dc.html desktop, Mobile-Home.dc.html mobile).
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("home");
-  const cards = t.raw("cards") as Card[];
+  const ui = await getTranslations("ui");
+  const ph = await getTranslations("photos");
+  const cta = await getTranslations("cta");
+  const map = await getTranslations("map");
+  const services = t.raw("services") as Item[];
+  const steps = t.raw("admission.steps") as Item[];
+  const points = t.raw("why.points") as Item[];
+  const facts = ui.raw("facts") as Fact[];
+  const roles = ui.raw("team.people") as Role[];
+  const people = roles.map((r, i) => ({ ...r, src: `/placeholder/${portraits[i]}.webp` }));
+  const [whyA, whyB] = splitSentence(t("why.statement"));
+  const hero = photos.facciata;
+  const visit = photos["ingresso-ortensie"];
 
   return (
     <>
-      <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-20">
-          <p className="font-bold uppercase tracking-wide text-brand">{t("eyebrow")}</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight text-brand-dark md:text-5xl">
-            {t("title")}
-          </h1>
-          <p className="mt-6 max-w-3xl text-lg text-muted">{t("intro")}</p>
+      {/* Apertura */}
+      <section id="top" className="h-hero">
+        <Image src={hero.src} alt={ph("facciata")} fill priority sizes="100vw" className="h-hero__img" />
+        <div className="h-hero__shade" />
+        <HomeHeader />
+        <div className="h-hero__body">
+          <div className="r-wrap">
+            <h1>{t("title")}</h1>
+            <div className="h-hero__row">
+              <p className="h-hero__sub">{t("subtitle")}</p>
+              <div className="h-hero__ctas">
+                <Link href="/prenota" className="r-btn r-btn--white">
+                  {t("ctaPrimary")}
+                  <IArrow />
+                </Link>
+                <a href={site.phoneHref} className="r-btn r-btn--ghost">
+                  <IPhone className="r-ico r-only-d" />
+                  {t("ctaSecondary")} · 0968 754280
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pt-16">
-        <ul className="grid gap-4 md:grid-cols-3">
-          {cards.map((c) => (
-            <li key={c.title} className="rounded-lg border border-black/10 bg-white p-6">
-              <h2 className="text-xl font-bold text-brand-dark">{c.title}</h2>
-              <p className="mt-2 text-muted">{c.text}</p>
-            </li>
-          ))}
-        </ul>
-        <Link href="/servizi" className="mt-6 inline-block font-bold text-brand underline underline-offset-4">
-          {t("more")} →
-        </Link>
-      </section>
+      <main id="main">
+        {/* Tre dati */}
+        <div className="h-facts">
+          <div className="r-wrap">
+            <dl className="r-shadow">
+              {facts.map((f) => (
+                <div key={f.dt}>
+                  <dt>{f.dt}</dt>
+                  <dd>{f.dd}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
 
-      <section className="mx-auto max-w-6xl px-4 pt-16">
-        <h2 className="text-2xl font-bold">{t("qualityTitle")}</h2>
-        <p className="mt-3 max-w-3xl text-muted">{t("qualityText")}</p>
-        <Link href="/qualita" className="mt-4 inline-block font-bold text-brand underline underline-offset-4">
-          {t("qualityLink")} →
-        </Link>
-      </section>
+        {/* Chi siamo */}
+        <section id="chi-siamo" className="r-wrap h-about" data-reveal>
+          <h2 className="r-label">{t("about.title")}</h2>
+          <p className="h-about__text">{t("about.text")}</p>
+          {/* TODO [DA CONFERMARE: anno di fondazione] — testo esteso approvato, da pubblicare quando c'è l'anno:
+              "Da {anno} accogliamo persone anziane in Contrada Vallini. Uniamo competenza sanitaria e attenzione
+              umana, con un sistema qualità certificato ISO 9001:2015." */}
+          <div className="h-about__sign">
+            <Image src="/logo/marchio.svg" alt="" width={44} height={44} unoptimized />
+            <span>{ui("sign")}</span>
+          </div>
+        </section>
 
-      <CtaBlock />
+        {/* Chi accogliamo + Al vostro fianco */}
+        <section className="r-wrap h-duo" data-reveal-stagger>
+          <article className="h-duo__light">
+            <h2>{t("who.title")}</h2>
+            <p>{t("who.text")}</p>
+            {/* TODO [DA CONFERMARE: livelli di autonomia accolti]. La scheda briefing indica "parzialmente o
+                totalmente non autosufficienti o con decadimento senile": da far confermare alla struttura. */}
+          </article>
+          <article className="h-duo__green">
+            <h2>{t("families.title")}</h2>
+            <p>{t("families.text")}</p>
+            <p className="h-duo__strong">{t("families.text2")}</p>
+            {/* TODO [DA CONFERMARE: orari di visita] */}
+          </article>
+        </section>
+
+        {/* Servizi */}
+        <section id="servizi" className="h-serv">
+          <div className="r-wrap h-serv__head">
+            <h2 className="r-h2">{t("servicesTitle")}</h2>
+            <a href="#ammissione" className="h-serv__more r-only-d">
+              {t("more")} →
+            </a>
+            <span className="h-serv__swipe r-only-m">{ui("swipe")}</span>
+          </div>
+          <ServicesRow>
+            {services.map((s, i) => {
+              const id = servicePhotos[i];
+              return (
+                <article key={s.title} className={`h-card${id ? "" : " h-card--green"}`}>
+                  {id ? (
+                    <Image
+                      src={photos[id].src}
+                      alt={ph(id)}
+                      width={photos[id].width}
+                      height={photos[id].height}
+                      sizes="380px"
+                      className="h-card__media"
+                    />
+                  ) : (
+                    <div className="h-card__icon">{i === 1 ? <IPlan /> : <ISeal />}</div>
+                  )}
+                  <div className="h-card__body">
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                  </div>
+                </article>
+              );
+            })}
+          </ServicesRow>
+          {/* TODO [DA CONFERMARE: coinvolgimento della famiglia nel piano di cura] — riguarda "Piano di cura su misura". */}
+        </section>
+
+        {/* Come si entra */}
+        <section id="ammissione" className="r-wrap h-adm">
+          <div className="h-adm__intro" data-reveal>
+            <h2 className="r-h2">{t("admission.title")}</h2>
+            <p>{t("admission.intro")}</p>
+            <div className="h-adm__ctas r-only-d">
+              <Link href="/prenota" className="r-btn r-btn--green">
+                {t("admission.cta")}
+              </Link>
+              <Link href="/prenota" className="r-btn r-btn--line">
+                {ui("info")}
+              </Link>
+            </div>
+          </div>
+          <ol>
+            {steps.map((s, i) => (
+              <li key={s.title} className="h-step r-shadow">
+                <span className="h-step__n">{i + 1}</span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <Link href="/prenota" className="r-btn r-btn--line r-btn--block-m h-adm__mcta r-only-m">
+            {ui("info")}
+          </Link>
+          {/* TODO [DA CONFERMARE: documenti richiesti dall'ASP, tempi di attesa, rette] */}
+        </section>
+
+        {/* L'équipe */}
+        <section id="equipe" className="h-team">
+          <div className="r-wrap">
+            <div className="h-team__head" data-reveal>
+              <h2 className="r-h2">{ui("team.title")}</h2>
+              <p className="r-only-d">{ui("team.intro")}</p>
+              <p className="r-only-m">{ui("team.introShort")}</p>
+            </div>
+            <div className="r-only-d">
+              <TeamAccordion people={people} />
+              <p className="h-team__note">{ui("team.note")}</p>
+            </div>
+            <div className="r-only-m">
+              <div className="h-team__scroller">
+                <ul className="h-team__list">
+                  {people.map((p) => (
+                    <li key={p.role}>
+                      <Image src={p.src} alt="" fill sizes="210px" className="h-team__img" />
+                      <span className="h-team__shade" />
+                      <span className="h-team__cap">
+                        <b>{p.role}</b>
+                        <span>{p.what}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p className="h-team__note">{ui("team.noteShort")}</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Perché sceglierci */}
+        <section className="h-why">
+          <div className="r-wrap" data-reveal>
+            <h2 className="r-label">{ui("why")}</h2>
+            <p className="h-why__text">
+              <span>{whyA}</span> <span>{whyB}</span>
+            </p>
+            <ul>
+              {points.map((p) => (
+                <li key={p.title}>
+                  <b>{p.title}</b>
+                  <span>{p.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Dove siamo — TODO [DA CONFERMARE: coordinate esatte della struttura], vedi map-block.tsx */}
+        <section id="dove" className="r-wrap h-map">
+          <div className="h-map__info" data-reveal>
+            <h2 className="r-h2">{map("title")}</h2>
+            <p className="h-map__addr">
+              Contrada Vallini
+              <br />
+              88025 Maida (CZ)
+            </p>
+            <p className="h-map__phone r-only-d">
+              {ui("map.info")} {site.phone}
+            </p>
+            <div className="h-map__btns r-only-d">
+              <MapButtons open={map("open")} directions={map("directions")} />
+            </div>
+          </div>
+          <MapFrame bubble />
+          <div className="h-map__mbtns r-only-m">
+            <MapButtons open={map("open")} directions={map("directions")} block />
+          </div>
+        </section>
+
+        {/* Venite a conoscerci */}
+        <section id="visita" className="r-wrap h-visit">
+          <div className="h-visit__img">
+            <Image src={visit.src} alt={ph("ingresso-ortensie")} width={visit.width} height={visit.height} sizes="(min-width: 768px) 55vw, 100vw" />
+          </div>
+          <div className="h-visit__card r-shadow" data-reveal>
+            <h2>{cta("title")}</h2>
+            <p>{cta("text")}</p>
+            <div className="h-visit__btns">
+              <Link href="/prenota" className="r-btn r-btn--green r-btn--block-m">
+                {ui("book")}
+                <IArrow />
+              </Link>
+              <a href={site.phoneHref} className="r-btn r-btn--line r-btn--block-m">
+                <span className="r-only-d">{ui("callUs")}</span>
+                <span className="r-only-m">{ui("callUs")} · 0968 754280</span>
+              </a>
+            </div>
+            <div className="h-visit__contact r-only-d">
+              <span>
+                <b>{site.phone}</b>
+              </span>
+              <span>{site.address}</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter />
+      <HomeMotion />
+    </>
+  );
+}
+
+function MapButtons({ open, directions, block = false }: { open: string; directions: string; block?: boolean }) {
+  const b = block ? " r-btn--block-m" : "";
+  return (
+    <>
+      <a href={mapsLinks.open} target="_blank" rel="noopener noreferrer" className={`r-btn r-btn--green${b}`}>
+        {open}
+        <IExternal />
+      </a>
+      <a href={mapsLinks.directions} target="_blank" rel="noopener noreferrer" className={`r-btn r-btn--line${b}`}>
+        {directions}
+      </a>
     </>
   );
 }

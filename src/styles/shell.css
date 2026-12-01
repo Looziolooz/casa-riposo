@@ -1,0 +1,241 @@
+/* Shell: testata prenotazione, menu mobile, piè di pagina. */
+
+/* ── Logo condiviso (FocusHeader) ──────────────────────── */
+.s-head__logo {
+  display: flex;
+  margin-right: auto;
+  min-width: 0;
+}
+.s-head__logo img {
+  height: 50px;
+  width: auto;
+  max-width: 100%;
+  display: block;
+}
+
+/* ── Testata della prenotazione ────────────────────────── */
+.s-focus {
+  border-bottom: 1px solid #d5e8dc;
+  background: #ffffff;
+}
+.s-focus__bar {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+}
+.r-page .s-focus__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.r-page .s-focus__call {
+  min-height: 48px;
+  padding: 0 22px;
+}
+.r-page .s-focus__backm {
+  display: none;
+}
+
+
+/* ── Menu mobile a schermo intero ──────────────────────── */
+.s-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: #0f2b21;
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1.5;
+  overflow-y: auto;
+}
+.s-menu__head {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.s-menu__head img {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+.r-page .s-menu__close {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 0;
+  background: #ffffff;
+  color: #0f2b21;
+  cursor: pointer;
+}
+.s-menu nav {
+  flex: 1;
+  padding: 32px 16px 0;
+}
+.s-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.s-menu li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.s-menu li:last-child {
+  border-bottom: 0;
+}
+.r-page .s-menu nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: #ffffff;
+}
+.s-menu nav a span {
+  font-size: 22px;
+  color: #9eddb6;
+}
+.s-menu__foot {
+  padding: 24px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.s-menu__foot p {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 15px;
+  color: #c7ddd0;
+}
+
+
+/* ── Piè di pagina ─────────────────────────────────────── */
+.f-foot {
+  flex: 1;
+  background: #0f2b21;
+  color: #c7ddd0;
+}
+.f-foot__in {
+  padding-top: 80px;
+  padding-bottom: 40px;
+}
+.f-cta + .f-foot__in {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+.f-foot__logo {
+  display: block;
+  width: min(640px, 100%);
+  height: auto;
+}
+.f-foot__cols {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+  font-size: 16px;
+}
+.f-foot__cols b {
+  display: block;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+.r-page .f-foot a {
+  color: #c7ddd0;
+}
+.r-page .f-foot a:hover {
+  color: #ffffff;
+}
+.f-foot__bottom {
+  margin: 48px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 15px;
+}
+.f-foot__bottom ul {
+  list-style: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+
+@media (max-width: 767px) {
+  .s-focus__bar {
+    padding: 12px 16px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .r-page .s-focus__back,
+  .r-page .s-focus__call {
+    display: none;
+  }
+  .r-page .s-focus__backm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background: #eef4f0;
+    color: #0d7045;
+    flex: none;
+  }
+  .s-focus__bar .s-head__logo {
+    order: 2;
+    margin: 0 0 0 auto;
+  }
+  .s-focus__bar .s-head__logo img {
+    height: 40px;
+  }
+
+  .f-foot__in {
+    padding-top: 48px;
+    padding-bottom: 32px;
+  }
+  .f-foot {
+    font-size: 16px;
+  }
+  .f-foot__logo {
+    width: 100%;
+  }
+  .f-foot__cols {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .f-foot__cols b {
+    margin-bottom: 4px;
+  }
+  .f-foot__bottom {
+    margin-top: 32px;
+    padding-top: 16px;
+    font-size: 14px;
+  }
+  .f-foot__bottom ul {
+    margin-left: 0;
+  }
+}
