@@ -80,22 +80,35 @@ export function HomeMotion() {
           }
         }
 
-        // Come si entra: le card arrivano una sopra l'altra
-        gsap.utils.toArray<HTMLElement>(".h-step").slice(1).forEach((card, i) => {
-          gsap.from(card, {
-            yPercent: 70,
-            autoAlpha: 0,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: ".h-adm ol",
-              start: `top+=${i * 110} 78%`,
-              end: "+=200",
-              scrub: 0.5,
-            },
-          });
-        });
+        // Come si entra (metodo B): titolo e contatore restano fermi (sticky in CSS), i passi scorrono
+        // e si accende quello che passa a metà schermo. Gli altri restano visibili, solo più tenui.
+        const adm = document.querySelector<HTMLElement>(".h-adm");
+        const steps = gsap.utils.toArray<HTMLElement>(".h-step");
+        const count = adm?.querySelector<HTMLElement>(".h-adm__count b");
+        const bars = adm ? Array.from(adm.querySelectorAll<HTMLElement>(".h-adm__bar i")) : [];
+        const setStep = (k: number) => {
+          steps.forEach((s, i) => s.classList.toggle("is-on", i === k));
+          bars.forEach((b, i) => b.classList.toggle("is-on", i <= k));
+          if (count) count.textContent = String(k + 1).padStart(2, "0");
+        };
+        if (adm && steps.length) {
+          adm.classList.add("is-live");
+          setStep(0);
+          steps.forEach((step, i) =>
+            ScrollTrigger.create({
+              trigger: step,
+              start: "top 60%",
+              end: "bottom 60%",
+              onToggle: (self) => self.isActive && setStep(i),
+            }),
+          );
+        }
 
-        return () => section?.classList.remove("is-pinned");
+        return () => {
+          section?.classList.remove("is-pinned");
+          adm?.classList.remove("is-live");
+          steps.forEach((s) => s.classList.remove("is-on"));
+        };
       },
     );
 

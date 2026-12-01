@@ -383,55 +383,136 @@
   display: flex;
   flex-direction: column;
 }
-.h-step {
-  border-radius: 28px;
-  padding: 40px;
-  min-height: 290px;
-  box-sizing: border-box;
+/* Desktop, metodo B (canvas "Come si entra — metodi alternativi"): a sinistra titolo e contatore
+   restano fermi, a destra i passi scorrono e quello attuale si accende. Senza JS o con
+   "riduci movimento" i passi restano tutti leggibili e il contatore non compare. */
+.h-adm__count,
+.h-adm__bar {
+  display: none;
+}
+.h-adm.is-live .h-adm__count {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
-  transform-origin: 50% 0;
-}
-.h-step + .h-step {
-  margin-top: -190px;
-}
-.h-step:nth-child(1) {
-  background: #eef4f0;
-  transform: scale(0.94);
-}
-.h-step:nth-child(2) {
-  background: #d5e8dc;
-  transform: scale(0.96);
-}
-.h-step:nth-child(3) {
-  background: #0d7045;
-  color: #ffffff;
-  transform: scale(0.98);
-}
-.h-step:nth-child(4) {
-  background: #0f2b21;
-  color: #ffffff;
-}
-.h-step__n {
+  align-items: baseline;
+  gap: 14px;
+  margin-top: 44px;
   font-family: var(--font-display), sans-serif;
   font-weight: 600;
-  font-size: 80px;
+}
+.h-adm__count b {
+  font-weight: 600;
+  font-size: 168px;
   line-height: 0.8;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.05em;
+  color: #0d7045;
+  font-variant-numeric: tabular-nums;
+}
+.h-adm__count span {
+  font-size: 32px;
+  color: #6f8077;
+}
+.h-adm.is-live .h-adm__bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 360px;
+  margin-top: 28px;
+}
+.h-adm__bar i {
+  height: 6px;
+  border-radius: 6px;
+  background: #d5e8dc;
+  transition: background-color 0.35s;
+}
+.h-adm__bar i.is-on {
+  background: #0d7045;
+}
+.h-step {
+  position: relative;
+  display: flex;
+  gap: 36px;
+  padding: 40px;
+  margin: 0 -40px;
+  border-radius: 28px;
+  box-sizing: border-box;
+  transition:
+    background-color 0.35s,
+    color 0.35s,
+    opacity 0.35s,
+    box-shadow 0.35s;
+}
+.h-step::before {
+  content: "";
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  top: 0;
+  height: 1.5px;
+  background: #d5e8dc;
+  transition: opacity 0.35s;
+}
+.h-step__n {
+  flex: none;
+  width: 64px;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 1;
+  transition: color 0.35s;
 }
 .h-step h3 {
   margin: 0;
   font-family: var(--font-display), sans-serif;
   font-weight: 600;
-  font-size: 38px;
+  font-size: 44px;
+  line-height: 1.05;
   letter-spacing: -0.02em;
 }
 .h-step p {
-  margin: 10px 0 0;
-  font-size: 18px;
+  margin: 14px 0 0;
+  font-size: 21px;
+  line-height: 1.55;
   max-width: 40ch;
+  color: #44564b;
+  transition: color 0.35s;
+}
+.h-adm.is-live .h-step {
+  opacity: 0.4;
+}
+.h-adm.is-live .h-step.is-on {
+  opacity: 1;
+  background: #0f2b21;
+  color: #ffffff;
+  box-shadow: 0 30px 60px -30px rgba(14, 26, 19, 0.45);
+}
+.h-adm.is-live .h-step.is-on::before,
+.h-adm.is-live .h-step.is-on + .h-step::before {
+  opacity: 0;
+}
+.h-step.is-on .h-step__n {
+  color: #9eddb6;
+}
+.h-step.is-on p {
+  color: #d5e8dc;
+}
+@media (min-width: 1100px) {
+  .h-adm {
+    flex-wrap: nowrap;
+    gap: 96px;
+  }
+  .h-adm__intro {
+    flex: 0 0 520px;
+    position: sticky;
+    top: 120px;
+    align-self: flex-start;
+  }
+  .h-adm ol {
+    flex: 1 1 0;
+  }
+  /* Spazio fra i passi: ognuno ha il suo tratto di scroll prima che si accenda il successivo */
+  .h-adm.is-live ol {
+    gap: 16vh;
+    padding: 6vh 0 22vh;
+  }
 }
 
 /* ── L'équipe, ritratti a fisarmonica ──────────────────── */
@@ -943,6 +1024,7 @@
   .h-step:nth-child(n) {
     border-radius: 22px;
     padding: 26px;
+    margin: 0;
     min-height: 0;
     flex-direction: row;
     justify-content: flex-start;
@@ -950,9 +1032,32 @@
     gap: 18px;
     transform: none;
     box-shadow: none;
+    opacity: 1;
   }
-  .h-step + .h-step {
-    margin-top: 0;
+  .h-step::before {
+    display: none;
+  }
+  /* Su mobile le card colorate del walkthrough, in colonna */
+  .h-step:nth-child(1) {
+    background: #eef4f0;
+  }
+  .h-step:nth-child(2) {
+    background: #d5e8dc;
+  }
+  .h-step:nth-child(3) {
+    background: #0d7045;
+    color: #ffffff;
+  }
+  .h-step:nth-child(4) {
+    background: #0f2b21;
+    color: #ffffff;
+  }
+  .h-step p,
+  .h-step.is-on p {
+    color: inherit;
+  }
+  .h-step.is-on .h-step__n {
+    color: inherit;
   }
   .h-step__n {
     font-size: 48px;
@@ -1097,15 +1202,6 @@
   }
 }
 
-/* Le card impilate: ognuna sopra la precedente (lo scale crea un contesto di sovrapposizione,
-   quindi l'ordine va fissato, altrimenti la n.4 senza scale finisce sotto la n.3) */
-.h-step {
-  position: relative;
-}
-.h-step:nth-child(1) { z-index: 1; }
-.h-step:nth-child(2) { z-index: 2; }
-.h-step:nth-child(3) { z-index: 3; }
-.h-step:nth-child(4) { z-index: 4; }
 
 /* Servizi con GSAP (desktop): la riga si muove con lo scroll, quindi niente scorrimento manuale */
 .h-serv.is-pinned .h-serv__scroller {

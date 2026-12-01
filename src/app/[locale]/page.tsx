@@ -156,6 +156,16 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div className="h-adm__intro" data-reveal>
             <h2 className="r-h2">{t("admission.title")}</h2>
             <p>{t("admission.intro")}</p>
+            {/* Contatore del passo attuale: lo accende home-motion.tsx solo su desktop */}
+            <div className="h-adm__count" aria-hidden="true">
+              <b>01</b>
+              <span>/ {String(steps.length).padStart(2, "0")}</span>
+            </div>
+            <div className="h-adm__bar" aria-hidden="true">
+              {steps.map((s) => (
+                <i key={s.title} />
+              ))}
+            </div>
             <div className="h-adm__ctas r-only-d">
               <Link href="/prenota" className="r-btn r-btn--green">
                 {t("admission.cta")}
@@ -167,7 +177,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
           <ol>
             {steps.map((s, i) => (
-              <li key={s.title} className="h-step r-shadow">
+              <li key={s.title} className="h-step">
                 <span className="h-step__n">{i + 1}</span>
                 <div>
                   <h3>{s.title}</h3>
