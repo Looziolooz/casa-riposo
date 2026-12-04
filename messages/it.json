@@ -138,17 +138,31 @@
           },
           {
             "title": "Cookie di terze parti",
-            "text": "[Elenco da completare, es. mappa]"
+            "text": "Google Maps (Google Ireland Limited). La mappa nella sezione «Dove siamo» si carica solo se premete «Mostra la mappa di Google»: da quel momento Google riceve il vostro indirizzo IP e può impostare i propri cookie, secondo la sua informativa (policies.google.com/privacy). La scelta resta salvata in questo browser; per revocarla cancellate i dati del sito dalle impostazioni del browser."
           }
         ]
       }
     ]
   },
+  "reviews": {
+    "label": "Recensioni",
+    "title": "Cosa dicono di noi",
+    "count": "{count, plural, one {# recensione} other {# recensioni}} su Google",
+    "stars": "{rating} stelle su 5",
+    "empty": "Avete conosciuto la residenza? La vostra opinione aiuta altre famiglie a scegliere.",
+    "all": "Leggi tutte su Google",
+    "write": "Lasciate una recensione",
+    "source": "Recensioni pubblicate su Google"
+  },
   "map": {
     "title": "Dove siamo",
     "open": "Apri in Google Maps",
     "directions": "Indicazioni stradali",
-    "alt": "Mappa di Maida con la posizione della residenza"
+    "alt": "Mappa di Maida con la posizione della residenza",
+    "load": "Mostra la mappa di Google",
+    "note": "La mappa è di Google Maps: caricandola, Google può impostare i suoi cookie.",
+    "cookie": "Cookie policy",
+    "iframeTitle": "Mappa di Google Maps con la posizione della Residenza San Francesco di Paola"
   },
   "photos": {
     "facciata": "La facciata della residenza con l’insegna Casa Protetta S. Francesco di Paola",

@@ -697,6 +697,103 @@
   color: #44564b;
 }
 
+/* ── Recensioni ────────────────────────────────────────── */
+.h-rev {
+  padding-top: 150px;
+}
+.h-rev__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 64px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.h-rev__head .r-label {
+  margin-bottom: 18px;
+}
+.h-rev__score {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.h-rev__score b {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 72px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.h-rev__count {
+  display: block;
+  margin-top: 6px;
+  color: #44564b;
+}
+.h-rev__empty {
+  margin: 0;
+  max-width: 34ch;
+  color: #44564b;
+}
+.h-rev__stars {
+  display: inline-flex;
+  gap: 3px;
+}
+.h-rev__stars svg {
+  width: 22px;
+  height: 22px;
+  fill: #d9dfdb;
+}
+.h-rev__stars svg.is-on {
+  fill: #e5a50a;
+}
+.h-rev__list {
+  list-style: none;
+  margin: 56px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+.h-rev__card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  border-radius: 28px;
+  background: #eef4f0;
+}
+.h-rev__card blockquote {
+  margin: 0;
+  flex: 1;
+  font-size: 18px;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 7;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.h-rev__by {
+  margin: 0;
+  font-weight: 700;
+}
+.h-rev__by a {
+  color: inherit;
+}
+.h-rev__by span {
+  font-weight: 400;
+  color: #44564b;
+}
+.h-rev__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 40px;
+}
+.h-rev__src {
+  font-size: 14px;
+  color: #44564b;
+}
+
 /* ── Dove siamo ────────────────────────────────────────── */
 .h-map {
   padding-top: 150px;
@@ -783,6 +880,38 @@
   color: #333333;
   padding: 2px 8px;
   border-radius: 6px;
+}
+
+.h-map__frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.h-map__consent {
+  position: absolute;
+  left: 50%;
+  bottom: 44px;
+  transform: translateX(-50%);
+  width: min(88%, 440px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.h-map__consent p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #44564b;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 6px 12px;
+  border-radius: 10px;
+}
+.h-map__consent a {
+  color: inherit;
 }
 
 /* ── Venite a conoscerci ───────────────────────────────── */
@@ -1124,6 +1253,40 @@
     font-size: 17px;
   }
 
+  .h-rev {
+    padding-top: 56px;
+  }
+  .h-rev__head {
+    display: block;
+  }
+  .h-rev__score,
+  .h-rev__empty {
+    margin-top: 20px;
+  }
+  .h-rev__score b {
+    font-size: 52px;
+  }
+  .h-rev__list {
+    margin-top: 28px;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .h-rev__card {
+    padding: 24px;
+    border-radius: 24px;
+  }
+  .h-rev__card blockquote {
+    font-size: 17px;
+  }
+  .h-rev__foot {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 24px;
+  }
+  .h-rev__src {
+    text-align: center;
+  }
+
   .h-map {
     padding-top: 56px;
     padding-bottom: 8px;
@@ -1152,6 +1315,12 @@
     font-size: 11px;
     padding: 1px 6px;
     border-radius: 5px;
+  }
+  .h-map__consent {
+    bottom: 34px;
+  }
+  .h-map__consent p {
+    font-size: 12px;
   }
   .h-map__mbtns {
     margin-top: 16px;

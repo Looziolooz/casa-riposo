@@ -7,6 +7,7 @@ import { ServicesRow, TeamAccordion } from "@/components/home-parts";
 import { HomeMotion } from "@/components/home-motion";
 import { HeroParallax } from "@/components/hero-parallax";
 import { MapFrame, mapsLinks } from "@/components/map-block";
+import { ReviewsBlock } from "@/components/reviews-block";
 import { IArrow, IExternal, IPhone, IPlan, ISeal } from "@/components/icons";
 import { photos, type PhotoId } from "@/lib/photos";
 import { splitSentence } from "@/lib/split";
@@ -242,6 +243,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </ul>
           </div>
         </section>
+
+        {/* Recensioni Google (lib/reviews.ts): voto e recensioni se configurate, sempre il link per recensire */}
+        <ReviewsBlock />
 
         {/* Dove siamo — mappa centrata sulla struttura (Plus Code R9W7+XW), vedi map-block.tsx */}
         <section id="dove" className="r-wrap h-map">

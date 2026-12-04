@@ -8,6 +8,11 @@ export const site = {
   geo: { lat: 38.84744, lng: 16.36481 },
   // Scheda Google "Residenza per Anziani San Francesco di Paola S.A.S. di Vincenzo Paone & C." (cid 0xa851522d89d029c9)
   googleCid: "12128565627024583113",
+  // Mappa incorporata della scheda (codice "Incorpora una mappa" fornito il 2026-12-01, lingua portata a it)
+  googleMapsEmbed:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3107.3558920021974!2d16.361455320890443!3d38.84720974656786!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x133ffd3cec068055%3A0xa851522d89d029c9!2sResidenza%20per%20Anziani%20San%20Francesco%20di%20Paola%20S.A.S.%20di%20Vincenzo%20Paone%20%26%20C.!5e0!3m2!1sit!2sit!4v1796138151357!5m2!1sit!2sit",
+  // Link "Scrivi una recensione" della scheda (Google Business Profile, fornito il 2026-12-04)
+  googleReview: "https://g.page/r/Cckp0IktUlGoEBM/review",
   phone: "+39 0968 754280",
   phoneHref: "tel:+390968754280",
   email: "casaprotettamaida@gmail.com",
