@@ -79,6 +79,9 @@ Le foto del personale e degli ospiti restano da fare, e servirà il loro consens
 
 ## Nuove inquadrature dalle foto reali (2026-11-30) — rielaborazione AI
 
+> **Tolte dal sito il 2026-12-08**, sostituite dalle scene con persone qui sotto: i file sono in
+> `.design-demos/foto-ai-non-usate/`, fuori da `public/`. La tabella resta come storico.
+
 Generate con **Higgsfield, GPT Image 2.5** (`gpt_image_2_5`, qualità high, 2K, 2,25 crediti l'una,
 12 immagini = 27 crediti), passando come riferimento la foto reale corrispondente. Prompt: «stessa
 struttura, stessi colori, materiali, finestre, arredi, insegna; cambia solo il punto di ripresa; non
@@ -106,6 +109,45 @@ Paola» e la marca sulla parabola in `facciata-ingresso`, una targa sul muro in 
 `sala-lato-opposto`, `camera-verso-porta`. Mostrano parti che le foto originali non inquadrano, quindi
 inventate dal modello, e contengono targhe «Casa Protetta» che non risultano. Da usare solo se la
 struttura conferma che corrispondono al vero.
+
+## Foto vere via WhatsApp (2026-12-07)
+
+Tre foto senza persone arrivate il 7 dicembre e messe in `public/foto/` con il nome originale
+(`WhatsApp Image 2026-12-07 at 17.21.33/17.23.21/17.25.08.jpeg`): **salotto con i quadri, palestra di
+riabilitazione, sala comune verde**. Confermano che gli ambienti delle immagini Gemini e delle scene
+Higgsfield esistono davvero. Non ancora usate sul sito; prima di usarle vanno rinominate e convertite.
+
+## Scene con ospiti e operatori — Higgsfield (2026-12-08)
+
+Generate con **Higgsfield, GPT Image 2.5** (`gpt_image_2_5`, qualità high, 2K, 4:3, 2,25 crediti l'una;
+10 generazioni = 22,5 crediti, 2 varianti per scena, scelta la migliore). Sostituiscono cinque immagini
+fatte con Gemini e fornite lo stesso giorno, giudicate troppo uguali e poco naturali (originali in
+`.design-demos/originali-gemini/`; tutte le varianti Higgsfield in `.design-demos/higgsfield-2026-12-08/`).
+
+Riferimento: la foto vera dello stesso ambiente dove c'è (sala da pranzo, cortile), altrimenti l'immagine
+Gemini (salotto, palestra, sala comune), che ritraggono ambienti reali (confermato dalle foto WhatsApp del 7 dicembre). Prompt: scena
+richiesta + «candid documentary photograph … every person is seen from behind or from a three-quarter
+rear angle: no face is visible at all … keep the place exactly as in the reference image … only the
+camera position changes. No text, no signs, no logos added». Convertite in WebP (2000 px, q82), senza metadati.
+Licenza: condizioni del piano Higgsfield starter.
+
+⚠️ Persone inventate in ambienti che sembrano quelli veri: sul sito portano l'etichetta **«Immagine
+generata con IA»** (AI Act, art. 50), via `isAiPhoto()` in `src/lib/photos.ts`, e vanno approvate dalla
+struttura prima della messa online. Controllato a piena risoluzione che nessun volto sia visibile
+(nella variante scelta della sala da pranzo un volto era visibile ed è stato sfumato).
+
+Scelte di Lorenzo il 2026-12-08: solo **3 su 5 scene** (varianti 2), più una camera rifatta su richiesta dalla foto vera `camera` (4 generazioni, 9 crediti: le prime 2 partivano per errore da `camera-finestra`, `camera-1/2.png`). Le scene del salotto e della sala
+comune non sono piaciute in nessuna variante e sono fuori dal sito (`scartate-dal-sito/`); quelle card
+tornano a `camera-finestra` e alla foto vera `sala-pranzo`. Nella sala da pranzo un'ospite al tavolo di
+sinistra era di fronte: **volto sfumato a mano** (`pasti-2-sfumato.png`).
+
+| File | Scena | Variante | Riferimento | Dove |
+|---|---|---|---|---|
+| `public/foto/camera-coperta.webp` | Operatrice di spalle che sistema la coperta; l'ospite è nascosta dietro di lei (un solo letto) | camera2edit-2 (scelta da Lorenzo al posto della 1): modifica di `camera-2.png` chiesta da Lorenzo («nascondi il paziente dietro l'infermiera»), 2 varianti, 4,5 crediti | `camera-finestra` (rielaborazione della foto vera `camera`) | Servizi: Assistenza ogni giorno |
+| `public/foto/sala-acquerelli.webp` | Tre ospiti dipingono ad acquerello con un'educatrice, sala vuota per il resto | attivita-2 (2 varianti, 4,5 crediti; la 1 era una tombola poco leggibile) | foto vera `sala-pranzo` | Servizi: Giornate in compagnia |
+| `public/foto/palestra-spalliera.webp` | Fisioterapista con un ospite alla spalliera | riabilitazione-2 | Gemini «fisioterapia» | Servizi: Riabilitazione |
+| `public/foto/sala-pranzo-pasta.webp` | Operatrice che serve la pasta | pasti-2, volto sfumato | foto vera `sala-pranzo` | Servizi: Pasti e cura della persona |
+| `public/foto/cortile-tramonto.webp` | Operatrice a braccetto con un ospite col bastone | visita-2 | foto vera `cortile` | Venite a conoscerci |
 
 ## Mappa di profondità dell'apertura (2026-12-01)
 

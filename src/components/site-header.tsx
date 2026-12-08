@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { site } from "@/lib/site";
+import { site, features } from "@/lib/site";
 import { IArrow, IBack, IBurger, IClose } from "./icons";
 
 /** Logo dell'insegna (public/logo, ricostruito dalla foto dell'insegna). */
@@ -42,7 +42,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
     { href: "/#chi-siamo", label: t("homeNav.about") },
     { href: "/#servizi", label: t("homeNav.services") },
     { href: "/#ammissione", label: t("homeNav.admission") },
-    { href: "/#equipe", label: t("homeNav.team") },
+    ...(features.team ? [{ href: "/#equipe", label: t("homeNav.team") }] : []),
     { href: "/#lavora", label: t("homeNav.work") },
     { href: "/#visita", label: t("homeNav.contacts") },
   ];
@@ -95,7 +95,7 @@ export function HomeHeader() {
       <nav aria-label={t("open")} className="h-head__nav r-only-d">
         <a href="#servizi">{t("homeNav.services")}</a>
         <a href="#ammissione">{t("homeNav.admission")}</a>
-        <a href="#equipe">{t("homeNav.team")}</a>
+        {features.team && <a href="#equipe">{t("homeNav.team")}</a>}
         <a href="#visita">{t("homeNav.contacts")}</a>
       </nav>
       <Link href="/prenota" className="r-btn r-btn--ghost h-head__cta r-only-d">

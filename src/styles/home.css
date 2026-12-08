@@ -285,14 +285,33 @@
   padding-left: max(0px, calc((100cqi - 1320px) / 2));
 }
 .h-card {
+  position: relative;
   width: 380px;
   flex: none;
   border-radius: 24px;
   overflow: hidden;
   background: #163a2d;
 }
+/* Etichetta sulle immagini generate con IA (AI Act, art. 50): discreta ma leggibile */
+.r-ai-tag {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(14, 26, 19, 0.32);
+  padding: 4px 7px;
+  border-radius: 999px;
+  pointer-events: none;
+}
 .h-card--green {
   background: #0d7045;
+}
+.h-card__frame {
+  position: relative;
 }
 .h-card__media {
   display: block;
@@ -515,7 +534,7 @@
   }
 }
 
-/* ── L'équipe, ritratti a fisarmonica ──────────────────── */
+/* ── L'équipe, solo ruoli (niente foto) ────────────────── */
 .h-team {
   padding-bottom: 150px;
 }
@@ -532,123 +551,76 @@
   max-width: 40ch;
   color: #44564b;
 }
-.h-team__row {
-  display: flex;
-  gap: 12px;
-  height: 560px;
-}
-.h-team__item {
-  position: relative;
-  min-width: 0;
-  border-radius: 22px;
-  overflow: hidden;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  background: #eef4f0;
-  font: inherit;
-  flex: 1 1 0;
-  filter: saturate(0.7);
-  transition:
-    flex-grow 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.4s;
-}
-.h-team__item[aria-pressed="true"] {
-  flex: 4.2 1 0;
-  filter: none;
-}
-.h-team__img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.h-team__shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(10, 30, 22, 0) 50%, rgba(10, 30, 22, 0.85));
-}
-.h-team__on {
-  position: absolute;
-  left: 22px;
-  right: 22px;
-  bottom: 20px;
-  text-align: left;
-  color: #ffffff;
-}
-.h-team__on b {
-  display: block;
-  font-family: var(--font-display), sans-serif;
-  font-weight: 600;
-  font-size: 28px;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-.h-team__on span {
-  font-size: 17px;
-  color: #d5e8dc;
-}
-.h-team__off {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 22px;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 15px;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  margin: 0 auto;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-}
-.h-team__note {
-  margin: 16px 0 0;
-  color: #44564b;
-  font-size: 16px;
-}
-.h-team__list {
+.h-team__grid {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
-  width: max-content;
 }
-.h-team__list li {
-  position: relative;
-  width: 210px;
-  height: 290px;
-  border-radius: 20px;
-  overflow: hidden;
-  flex: none;
+.h-team__role {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 230px;
+  padding: 26px 26px 28px;
+  border-radius: 22px;
   background: #eef4f0;
 }
-.h-team__list .h-team__shade {
-  background: linear-gradient(180deg, rgba(10, 30, 22, 0) 45%, rgba(10, 30, 22, 0.88));
+.h-team__n {
+  margin-bottom: auto;
+  padding-bottom: 28px;
+  color: #0d7045;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.04em;
 }
-.h-team__cap {
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 14px;
-  color: #ffffff;
-}
-.h-team__cap b {
-  display: block;
+.h-team__role b {
   font-family: var(--font-display), sans-serif;
   font-weight: 600;
-  font-size: 20px;
-  line-height: 1.15;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #0e1a13;
 }
-.h-team__cap span {
-  font-size: 14px;
+.h-team__role > span:last-child,
+.h-team__role--green > span {
+  color: #44564b;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.h-team__role--green {
+  justify-content: flex-end;
+  background: #0d7045;
+}
+.h-team__role--green b {
+  color: #ffffff;
+}
+.h-team__role--green > span {
   color: #d5e8dc;
-  line-height: 1.35;
-  display: block;
+}
+/* .h-team davanti: batte il verde di ".r-page a" */
+.h-team .h-team__link {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.h-team__link svg {
+  width: 18px;
+  height: 18px;
+}
+@media (max-width: 1099px) {
+  .h-team__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ── Perché sceglierci ─────────────────────────────────── */
@@ -817,10 +789,6 @@
   font-size: 30px;
   line-height: 1.2;
 }
-.h-map__phone {
-  margin: 0;
-  color: #44564b;
-}
 .h-map__btns {
   display: flex;
   flex-wrap: wrap;
@@ -923,6 +891,7 @@
   align-items: center;
 }
 .h-visit__img {
+  position: relative;
   flex: 1.15 1 520px;
   min-width: 0;
   border-radius: 28px;
@@ -1209,24 +1178,46 @@
   .h-team {
     padding-bottom: 64px;
   }
-  .h-team .r-wrap {
-    padding: 0;
-  }
   .h-team__head {
     display: block;
-    padding: 0 16px 22px;
-    margin-bottom: 0;
+    margin-bottom: 22px;
   }
   .h-team__head p {
     margin-top: 14px;
   }
-  .h-team__scroller {
-    overflow-x: auto;
-    padding: 0 16px 8px;
+  .h-team__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
   }
-  .h-team__note {
-    margin: 12px 16px 0;
+  /* Su mobile ogni ruolo è una riga: numero a sinistra, testo a destra */
+  .h-team__role {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    align-items: baseline;
+    min-height: 0;
+    gap: 2px 8px;
+    padding: 18px 20px 20px;
+    border-radius: 20px;
+  }
+  .h-team__role > :not(.h-team__n) {
+    grid-column: 2;
+  }
+  .h-team__n {
+    grid-row: 1;
+    margin-bottom: 0;
+    padding-bottom: 0;
     font-size: 14px;
+  }
+  .h-team__role--green {
+    display: flex;
+    padding: 22px 22px 24px;
+  }
+  .h-team__role b {
+    font-size: 22px;
+  }
+  .h-team__role > span:last-child,
+  .h-team__role--green > span {
+    font-size: 16px;
   }
 
   .h-why {
@@ -1381,7 +1372,6 @@ img-auto-parallax.h-hero__img {
     object-position: 76% 50%;
   }
 }
-
 
 /* Servizi con GSAP (desktop): la riga si muove con lo scroll, quindi niente scorrimento manuale */
 .h-serv.is-pinned .h-serv__scroller {

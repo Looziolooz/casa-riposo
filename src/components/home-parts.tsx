@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 /**
@@ -40,40 +39,5 @@ export function ServicesRow({ children }: { children: React.ReactNode }) {
         </div>
       </div>
     </>
-  );
-}
-
-type Person = { src: string; role: string; what: string };
-
-/** Ritratti dell'équipe a fisarmonica (desktop): si apre quello toccato. */
-export function TeamAccordion({ people }: { people: Person[] }) {
-  const [active, setActive] = useState(1);
-  return (
-    <div className="h-team__row">
-      {people.map((p, i) => {
-        const on = i === active;
-        return (
-          <button
-            key={p.role}
-            type="button"
-            className="h-team__item"
-            aria-pressed={on}
-            aria-label={`${p.role}: ${p.what}`}
-            onClick={() => setActive(i)}
-          >
-            <Image src={p.src} alt="" fill sizes="(min-width: 768px) 40vw, 1px" className="h-team__img" />
-            <span className="h-team__shade" />
-            {on ? (
-              <span className="h-team__on">
-                <b>{p.role}</b>
-                <span>{p.what}</span>
-              </span>
-            ) : (
-              <span className="h-team__off">{p.role}</span>
-            )}
-          </button>
-        );
-      })}
-    </div>
   );
 }

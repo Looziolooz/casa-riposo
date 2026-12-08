@@ -3,27 +3,23 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { HomeHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { ServicesRow, TeamAccordion } from "@/components/home-parts";
+import { ServicesRow } from "@/components/home-parts";
 import { HomeMotion } from "@/components/home-motion";
 import { HeroParallax } from "@/components/hero-parallax";
 import { MapFrame, mapsLinks } from "@/components/map-block";
 import { ReviewsBlock } from "@/components/reviews-block";
 import { IArrow, IExternal, IPhone, IPlan, ISeal } from "@/components/icons";
-import { photos, type PhotoId } from "@/lib/photos";
+import { isAiPhoto, photos, type PhotoId } from "@/lib/photos";
 import { splitSentence } from "@/lib/split";
-import { site } from "@/lib/site";
+import { features, site } from "@/lib/site";
 
 type Item = { title: string; text: string };
 type Fact = { dt: string; dd: string };
 type Role = { role: string; what: string };
 
-// Foto delle card dei servizi: foto reali della residenza e nuove inquadrature (ASSETS.md).
-// Le card senza foto hanno l'icona, come nel walkthrough.
-const servicePhotos: (PhotoId | null)[] = ["camera-finestra", null, "cortile-vista", "sala-pranzo", "sala-tavola", null];
-
-// TODO [DA CONFERMARE: foto del personale] — ritratti dimostrativi generati (public/placeholder),
-// da sostituire con foto vere del personale, con il loro consenso. L'avviso sotto i ritratti resta finché ci sono.
-const portraits = ["p_dir", "p_inf", "p_fis", "p_psi", "p_edu", "p_soc", "p_oss"];
+// Foto delle card dei servizi, nell'ordine dei servizi (ASSETS.md). Le card senza foto hanno l'icona,
+// come nel walkthrough. Le immagini non "real" portano l'etichetta "generata con IA".
+const servicePhotos: (PhotoId | null)[] = ["camera-coperta", null, "palestra-spalliera", "sala-acquerelli", "sala-pranzo-pasta", null];
 
 // Testi approvati: COPY.md. I segnaposto [DA CONFERMARE] restano qui come TODO e non vanno pubblicati.
 // Struttura e misure: walkthrough approvato (Main.dc.html desktop, Mobile-Home.dc.html mobile).
@@ -40,10 +36,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const points = t.raw("why.points") as Item[];
   const facts = ui.raw("facts") as Fact[];
   const roles = ui.raw("team.people") as Role[];
-  const people = roles.map((r, i) => ({ ...r, src: `/placeholder/${portraits[i]}.webp` }));
   const [whyA, whyB] = splitSentence(t("why.statement"));
   const hero = photos.facciata;
-  const visit = photos["ingresso-ortensie"];
+  const visitId: PhotoId = "cortile-tramonto";
+  const visit = photos[visitId];
 
   return (
     <>
@@ -131,14 +127,18 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               return (
                 <article key={s.title} className={`h-card${id ? "" : " h-card--green"}`}>
                   {id ? (
-                    <Image
-                      src={photos[id].src}
-                      alt={ph(id)}
-                      width={photos[id].width}
-                      height={photos[id].height}
-                      sizes="380px"
-                      className="h-card__media"
-                    />
+                    <div className="h-card__frame">
+                      <Image
+                        src={photos[id].src}
+                        alt={ph(id)}
+                        width={photos[id].width}
+                        height={photos[id].height}
+                        sizes="(max-width: 767px) 400px, 720px"
+                        quality={85}
+                        className="h-card__media"
+                      />
+                      {isAiPhoto(id) && <span className="r-ai-tag">{ui("aiTag")}</span>}
+                    </div>
                   ) : (
                     <div className="h-card__icon">{i === 1 ? <IPlan /> : <ISeal />}</div>
                   )}
@@ -194,37 +194,32 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           {/* TODO [DA CONFERMARE: documenti richiesti dall'ASP, tempi di attesa, rette] */}
         </section>
 
-        {/* L'équipe */}
-        <section id="equipe" className="h-team">
-          <div className="r-wrap">
+        {/* L'équipe, solo ruoli: niente foto finché non ci sono quelle vere del personale, con il loro consenso */}
+        {features.team && (
+          <section id="equipe" className="r-wrap h-team">
             <div className="h-team__head" data-reveal>
               <h2 className="r-h2">{ui("team.title")}</h2>
-              <p className="r-only-d">{ui("team.intro")}</p>
-              <p className="r-only-m">{ui("team.introShort")}</p>
+              <p>{ui("team.intro")}</p>
             </div>
-            <div className="r-only-d">
-              <TeamAccordion people={people} />
-              <p className="h-team__note">{ui("team.note")}</p>
-            </div>
-            <div className="r-only-m">
-              <div className="h-team__scroller">
-                <ul className="h-team__list">
-                  {people.map((p) => (
-                    <li key={p.role}>
-                      <Image src={p.src} alt="" fill sizes="210px" className="h-team__img" />
-                      <span className="h-team__shade" />
-                      <span className="h-team__cap">
-                        <b>{p.role}</b>
-                        <span>{p.what}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <p className="h-team__note">{ui("team.noteShort")}</p>
-            </div>
-          </div>
-        </section>
+            <ul className="h-team__grid" data-reveal-stagger>
+              {roles.map((r, i) => (
+                <li key={r.role} className="h-team__role">
+                  <span className="h-team__n">{String(i + 1).padStart(2, "0")}</span>
+                  <b>{r.role}</b>
+                  <span>{r.what}</span>
+                </li>
+              ))}
+              <li className="h-team__role h-team__role--green">
+                <b>{ui("team.meet.title")}</b>
+                <span>{ui("team.meet.text")}</span>
+                <Link href="/prenota" className="h-team__link">
+                  {ui("book")}
+                  <IArrow />
+                </Link>
+              </li>
+            </ul>
+          </section>
+        )}
 
         {/* Perché sceglierci */}
         <section className="h-why">
@@ -256,9 +251,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <br />
               88025 Maida (CZ)
             </p>
-            <p className="h-map__phone r-only-d">
-              {ui("map.info")} {site.phone}
-            </p>
             <div className="h-map__btns r-only-d">
               <MapButtons open={map("open")} directions={map("directions")} />
             </div>
@@ -272,7 +264,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         {/* Venite a conoscerci */}
         <section id="visita" className="r-wrap h-visit">
           <div className="h-visit__img">
-            <Image src={visit.src} alt={ph("ingresso-ortensie")} width={visit.width} height={visit.height} sizes="(min-width: 768px) 55vw, 100vw" />
+            <Image src={visit.src} alt={ph(visitId)} width={visit.width} height={visit.height} sizes="(min-width: 768px) 70vw, 100vw" quality={85} />
+            {isAiPhoto(visitId) && <span className="r-ai-tag">{ui("aiTag")}</span>}
           </div>
           <div className="h-visit__card r-shadow" data-reveal>
             <h2>{cta("title")}</h2>

@@ -165,21 +165,18 @@
     "iframeTitle": "Mappa di Google Maps con la posizione della Residenza San Francesco di Paola"
   },
   "photos": {
+    "sala-acquerelli": "La sala da pranzo nel pomeriggio, tre ospiti dipingono ad acquerello a un tavolo vicino alla finestra con l'aiuto di un'educatrice",
+    "camera-coperta": "Una camera della residenza con la finestra sul verde, un'operatrice si china sul letto e sistema la coperta",
+    "palestra-spalliera": "La palestra di riabilitazione, un fisioterapista accompagna un ospite alla spalliera mentre un'altra operatrice segue un ospite al lettino",
+    "sala-pranzo-pasta": "La sala da pranzo all'ora di pranzo, un'operatrice serve la pasta agli ospiti seduti ai tavoli",
+    "cortile-tramonto": "Il cortile della residenza al tramonto, un'operatrice cammina a braccetto con un ospite che ha il bastone, verso le colline",
     "facciata": "La facciata della residenza con l’insegna Casa Protetta S. Francesco di Paola",
     "sala-pranzo": "La sala da pranzo, con i tavoli apparecchiati e le finestre sul verde",
     "cortile": "Il cortile e l’edificio giallo con i balconi",
-    "camera": "Una camera doppia, luminosa, con scrivania e finestra sul giardino",
-    "facciata-ingresso": "L’ingresso della residenza, con l’insegna e la scala esterna",
-    "facciata-ala": "La residenza vista dal piazzale, con l’ala lunga e i balconi",
-    "facciata-verticale": "L’angolo dell’edificio con l’insegna della residenza",
-    "cortile-vista": "Il cortile della residenza, con la vista sulle colline",
-    "ingresso-ortensie": "La porta d’ingresso a vetri, con un vaso di ortensie accanto",
-    "sala-tavola": "Un tavolo apparecchiato nella sala da pranzo, con i fiori al centro",
-    "sala-verticale": "La sala da pranzo, con un tavolo apparecchiato e le finestre",
-    "camera-finestra": "Un letto della camera, accanto alla finestra sul giardino",
-    "camera-scrivania": "La scrivania con il televisore, in camera"
+    "camera": "Una camera doppia, luminosa, con scrivania e finestra sul giardino"
   },
   "ui": {
+    "aiTag": "Generata con IA",
     "open": "Apri il menu",
     "close": "Chiudi il menu",
     "back": "Torna alla home",
@@ -216,10 +213,11 @@
     "swipe": "Scorrete di lato →",
     "team": {
       "title": "L’équipe",
-      "intro": "Sette professioni intorno a ogni ospite. Toccate un ritratto per vedere il ruolo.",
-      "introShort": "Sette professioni intorno a ogni ospite.",
-      "note": "Ritratti dimostrativi: andranno sostituiti con foto del personale, con il suo consenso.",
-      "noteShort": "Ritratti dimostrativi, da sostituire con foto del personale.",
+      "intro": "Sette professioni lavorano insieme intorno a ogni ospite.",
+      "meet": {
+        "title": "Conoscete chi lavora qui",
+        "text": "Durante la visita vi presentiamo le persone che seguiranno il vostro familiare."
+      },
       "people": [
         {
           "role": "Direttore sanitario",
@@ -253,7 +251,6 @@
     },
     "why": "Perché sceglierci",
     "map": {
-      "info": "Per informazioni:",
       "place": "Residenza San Francesco di Paola",
       "placeSub": "Contrada Vallini, Maida",
       "aria": "Apri la mappa in Google Maps"

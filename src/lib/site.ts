@@ -18,6 +18,10 @@ export const site = {
   email: "casaprotettamaida@gmail.com",
 } as const;
 
+// Sezioni della home che si possono spegnere senza toccare il resto (sezione e voci di menu insieme).
+// team: dal 2026-12-08 la sezione mostra solo i ruoli, senza foto. false la nasconde (anche dai menu).
+export const features = { team: true } as const;
+
 export const navItems = [
   { href: "/", key: "home" },
   { href: "/servizi", key: "servizi" },
