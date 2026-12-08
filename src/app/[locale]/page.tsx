@@ -8,8 +8,9 @@ import { HomeMotion } from "@/components/home-motion";
 import { HeroParallax } from "@/components/hero-parallax";
 import { MapFrame, mapsLinks } from "@/components/map-block";
 import { ReviewsBlock } from "@/components/reviews-block";
+import { AiTag } from "@/components/ai-tag";
 import { IArrow, IExternal, IPhone, IPlan, ISeal } from "@/components/icons";
-import { isAiPhoto, photos, type PhotoId } from "@/lib/photos";
+import { photos, showAiTag, type PhotoId } from "@/lib/photos";
 import { splitSentence } from "@/lib/split";
 import { features, site } from "@/lib/site";
 
@@ -47,6 +48,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section id="top" className="h-hero">
         <HeroParallax src={hero.src} depth="/foto/facciata.depth.png" alt={ph("facciata")} className="h-hero__img" />
         <div className="h-hero__shade" />
+        {showAiTag("facciata") && <AiTag className="h-hero__ai" />}
         <HomeHeader />
         <div className="h-hero__body">
           <div className="r-wrap">
@@ -137,7 +139,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                         quality={85}
                         className="h-card__media"
                       />
-                      {isAiPhoto(id) && <span className="r-ai-tag">{ui("aiTag")}</span>}
+                      {showAiTag(id) && <AiTag />}
                     </div>
                   ) : (
                     <div className="h-card__icon">{i === 1 ? <IPlan /> : <ISeal />}</div>
@@ -150,6 +152,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               );
             })}
           </ServicesRow>
+          <p className="r-wrap h-ai-note h-ai-note--serv">* {ui("aiNote")}</p>
           {/* TODO [DA CONFERMARE: coinvolgimento della famiglia nel piano di cura] — riguarda "Piano di cura su misura". */}
         </section>
 
@@ -265,7 +268,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <section id="visita" className="r-wrap h-visit">
           <div className="h-visit__img">
             <Image src={visit.src} alt={ph(visitId)} width={visit.width} height={visit.height} sizes="(min-width: 768px) 70vw, 100vw" quality={85} />
-            {isAiPhoto(visitId) && <span className="r-ai-tag">{ui("aiTag")}</span>}
+            {showAiTag(visitId) && <AiTag />}
           </div>
           <div className="h-visit__card r-shadow" data-reveal>
             <h2>{cta("title")}</h2>
@@ -288,6 +291,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </div>
           </div>
         </section>
+        {/* Nota dell'asterisco "AI*" sulle immagini generate */}
+        <p id="nota-ai" className="r-wrap h-ai-note">
+          * {ui("aiNote")}
+        </p>
       </main>
 
       <SiteFooter />

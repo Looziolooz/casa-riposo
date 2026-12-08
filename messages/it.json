@@ -176,7 +176,9 @@
     "camera": "Una camera doppia, luminosa, con scrivania e finestra sul giardino"
   },
   "ui": {
-    "aiTag": "Generata con IA",
+    "aiTag": "AI*",
+    "aiTagFull": "Immagine generata con l’AI: vedi la nota a fine pagina",
+    "aiNote": "Ambienti reali della residenza, persone generate con l’AI per tutelare la riservatezza di ospiti e personale.",
     "open": "Apri il menu",
     "close": "Chiudi il menu",
     "back": "Torna alla home",
@@ -213,7 +215,7 @@
     "swipe": "Scorrete di lato →",
     "team": {
       "title": "L’équipe",
-      "intro": "Sette professioni lavorano insieme intorno a ogni ospite.",
+      "intro": "Sette figure professionali lavorano insieme intorno a ogni ospite.",
       "meet": {
         "title": "Conoscete chi lavora qui",
         "text": "Durante la visita vi presentiamo le persone che seguiranno il vostro familiare."

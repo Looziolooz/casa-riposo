@@ -3,7 +3,8 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { FocusHeader } from "@/components/site-header";
 import { VisitForm } from "@/components/visit-form";
-import { photos } from "@/lib/photos";
+import { photos, showAiTag } from "@/lib/photos";
+import { AiTag } from "@/components/ai-tag";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("ui.visit");
@@ -32,6 +33,7 @@ export default async function PrenotaPage() {
               height={photos.camera.height}
               sizes="(min-width: 768px) 50vw, 100vw"
             />
+            {showAiTag("camera") && <AiTag />}
           </div>
           <ol className="v-steps">
             {steps.map((s, i) => (

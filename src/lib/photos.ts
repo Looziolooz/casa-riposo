@@ -21,3 +21,10 @@ export type PhotoId = keyof typeof photos;
 
 /** true per le immagini non fotografiche: sul sito vanno mostrate con l'etichetta "generata con IA". */
 export const isAiPhoto = (id: PhotoId) => photos[id].origin !== "real";
+
+// PROVA del 2026-12-08, chiesta dal cliente: bollino "AI*" anche sulle foto vere (facciata, camera in Prenota),
+// per vedere l'effetto. Da rimettere a false prima della messa online: sulle foto vere l'avviso sarebbe falso.
+export const AI_TAG_ON_ALL = true;
+
+/** true se la foto mostra il bollino "AI*". */
+export const showAiTag = (id: PhotoId) => AI_TAG_ON_ALL || isAiPhoto(id);

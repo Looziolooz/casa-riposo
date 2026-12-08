@@ -293,19 +293,49 @@
   background: #163a2d;
 }
 /* Etichetta sulle immagini generate con IA (AI Act, art. 50): discreta ma leggibile */
+/* Avviso IA (AI Act, art. 50): bollino col verde del logo e "AI*", spiegato dalla nota .h-ai-note in fondo alla home */
 .r-ai-tag {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #0d7045;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  color: #ffffff;
   font-size: 10px;
   line-height: 1;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.9);
-  background: rgba(14, 26, 19, 0.32);
-  padding: 4px 7px;
-  border-radius: 999px;
-  pointer-events: none;
+  text-decoration: none;
+}
+.r-page .r-ai-tag {
+  color: #ffffff;
+}
+/* Si avvicina a "Venite a conoscerci", che ha 150px di spazio sotto (64px su mobile) */
+.h-ai-note {
+  margin-top: -110px;
+  margin-bottom: 64px;
+  color: #5b6b61;
+  font-size: 13px;
+}
+/* La stessa nota sotto le card dei servizi, chiara sul fondo scuro */
+.h-ai-note.h-ai-note--serv {
+  margin-top: 18px;
+  margin-bottom: 0;
+  color: #a9c2b3;
+}
+/* Testo solo per i lettori di schermo */
+.r-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .h-card--green {
   background: #0d7045;
@@ -904,6 +934,19 @@
   height: 100%;
   object-fit: cover;
 }
+/* A destra la foto è coperta dalla scheda "Venite a conoscerci": l'avviso IA va a sinistra */
+/* In apertura il bollino sta sopra la sfumatura, in alto a destra sotto il menu (in basso ci sono titolo e pulsanti) */
+.h-hero .h-hero__ai {
+  z-index: 2;
+  top: 108px;
+  bottom: auto;
+  right: 24px;
+}
+.h-visit__img .r-ai-tag {
+  right: auto;
+  left: 22px;
+  bottom: 16px;
+}
 .h-visit__card {
   flex: 0.85 1 380px;
   min-width: 0;
@@ -1324,6 +1367,10 @@
     padding-top: 56px;
     padding-bottom: 64px;
     display: block;
+  }
+  .h-ai-note {
+    margin-top: -36px;
+    margin-bottom: 40px;
   }
   .h-visit__img {
     border-radius: 24px;
