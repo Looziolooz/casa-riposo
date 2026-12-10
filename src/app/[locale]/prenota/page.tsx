@@ -5,6 +5,9 @@ import { FocusHeader } from "@/components/site-header";
 import { VisitForm } from "@/components/visit-form";
 import { photos, showAiTag } from "@/lib/photos";
 import { AiTag } from "@/components/ai-tag";
+import { IPhone } from "@/components/icons";
+import { contactFormEnabled } from "@/lib/contact";
+import { site } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("ui.visit");
@@ -44,7 +47,19 @@ export default async function PrenotaPage() {
             ))}
           </ol>
         </div>
-        <VisitForm />
+        {contactFormEnabled() ? (
+          <VisitForm />
+        ) : (
+          // Form non ancora collegato all'email (lib/contact.ts): niente richieste perse, si prenota al telefono
+          <div className="v-form r-shadow">
+            <h2>{t("offTitle")}</h2>
+            <p>{t("offText")}</p>
+            <a href={site.phoneHref} className="r-btn r-btn--green v-submit">
+              <IPhone className="r-ico" />
+              {site.phone}
+            </a>
+          </div>
+        )}
       </main>
     </>
   );

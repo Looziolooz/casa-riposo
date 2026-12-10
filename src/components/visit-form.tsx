@@ -3,11 +3,12 @@
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
 import { IArrow } from "@/components/icons";
+import { Link } from "@/i18n/navigation";
 import { site } from "@/lib/site";
 import { requestVisit } from "@/app/[locale]/prenota/actions";
 
 type State = {
-  errors: { name?: string; phone?: string; consent?: string };
+  errors: { name?: string; phone?: string; consent?: string; form?: string };
   values: { name?: string; phone?: string; slot?: string };
 };
 
@@ -73,6 +74,14 @@ export function VisitForm() {
         </div>
       </fieldset>
 
+      {/* Campo trappola per i bot (vedi actions.ts): nascosto alle persone e ai lettori di schermo */}
+      <div className="r-sr" aria-hidden="true">
+        <label>
+          Sito web
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+
       <label className="v-consent" htmlFor="v-consent">
         <input
           id="v-consent"
@@ -80,7 +89,15 @@ export function VisitForm() {
           type="checkbox"
           aria-invalid={state.errors.consent ? "true" : undefined}
         />
-        <span>{t("consent")}</span>
+        <span>
+          {t.rich("consent", {
+            link: (chunks) => (
+              <Link href="/privacy" target="_blank">
+                {chunks}
+              </Link>
+            ),
+          })}
+        </span>
       </label>
 
       {errors.length > 0 && (

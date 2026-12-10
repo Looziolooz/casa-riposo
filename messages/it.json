@@ -278,7 +278,7 @@
         "Pomeriggio",
         "Indifferente"
       ],
-      "consent": "Ho letto l’informativa privacy e accetto di essere ricontattato.",
+      "consent": "Ho letto l’<link>informativa privacy</link> e accetto di essere ricontattato.",
       "submit": "Richiedi la visita",
       "callNow": "Preferite parlare subito?",
       "callNowLink": "Chiamate lo 0968 754280",
@@ -302,7 +302,10 @@
       ],
       "errName": "Scrivete nome e cognome.",
       "errPhone": "Scrivete un numero di telefono valido.",
-      "errConsent": "Per richiamarvi ci serve il vostro consenso."
+      "errConsent": "Per richiamarvi ci serve il vostro consenso.",
+      "errSend": "Non siamo riusciti a inviare la richiesta. Riprovate tra poco, oppure chiamateci allo 0968 754280.",
+      "offTitle": "Prenotate la visita al telefono",
+      "offText": "Chiamateci: fissiamo insieme il giorno e l’ora che vi sono più comodi."
     },
     "thanks": {
       "title": "Grazie, vi richiamiamo noi",

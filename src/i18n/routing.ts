@@ -6,4 +6,6 @@ export const routing = defineRouting({
   locales: ["it"],
   defaultLocale: "it",
   localePrefix: "never",
+  // Con una lingua sola il cookie NEXT_LOCALE non serve: spento, così il sito non imposta nessun cookie.
+  localeCookie: false,
 });
