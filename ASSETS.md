@@ -38,6 +38,11 @@ campionato dalla foto: `#0D7045`; verde delle scritte: `#234F3F`. Marchio del cl
 | `public/logo/marchio.svg` / `marchio-negativo.svg` | Solo monogramma (favicon, avatar social) |
 | `public/logo/scritta.svg` | Solo le due righe di testo |
 
+**Icone del sito (2026-12-10)**, tutte derivate da `marchio.svg` e servite da Next.js come file di App Router:
+`src/app/icon.svg` (copia del marchio, per i browser moderni), `src/app/favicon.ico` (16/32/48 px, cerchio
+su fondo trasparente), `src/app/apple-icon.png` (180 px, quadrato verde `#0D7045` col monogramma: iOS
+arrotonda gli angoli da sé). Renderizzate con Playwright e impacchettate con Pillow.
+
 I file `mark.svg`, `mark-reverse.svg`, `mark-mono.svg` sono la prima versione semplificata e sono superati da questi.
 
 ## Mappa (2026-11-25)
