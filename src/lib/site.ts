@@ -16,6 +16,8 @@ export const site = {
   phone: "+39 0968 754280",
   phoneHref: "tel:+390968754280",
   email: "casaprotettamaida@gmail.com",
+  // Pagina Facebook della struttura (fornita il 2026-12-11)
+  facebook: "https://www.facebook.com/p/Residenza-per-anziani-San-Francesco-di-Paola-Maida-100048927738112/",
 } as const;
 
 // Sezioni della home che si possono spegnere senza toccare il resto (sezione e voci di menu insieme).

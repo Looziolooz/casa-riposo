@@ -1,4 +1,4 @@
-// Richieste di visita dal form di /prenota: arrivano per email alla struttura tramite Resend (resend.com).
+// Richieste di essere richiamati dal form di /prenota: arrivano per email alla struttura tramite Resend (resend.com).
 // Servono tre variabili su Vercel:
 //   RESEND_API_KEY      chiave API di Resend (permesso "Sending access")
 //   CONTACT_EMAIL_FROM  mittente su un dominio verificato in Resend, es. "Sito Casa Protetta <sito@casaprotettamaida.it>"
@@ -15,7 +15,7 @@ type VisitRequest = { name: string; phone: string; slot: string };
 export async function sendVisitRequest({ name, phone, slot }: VisitRequest): Promise<boolean> {
   if (!contactFormEnabled()) return false;
   const text = [
-    "Nuova richiesta di visita dal sito.",
+    "Nuova richiesta di essere richiamati dal sito (primo contatto, per informazioni).",
     "",
     `Nome: ${name}`,
     `Telefono: ${phone}`,
@@ -30,7 +30,7 @@ export async function sendVisitRequest({ name, phone, slot }: VisitRequest): Pro
       body: JSON.stringify({
         from: process.env.CONTACT_EMAIL_FROM,
         to: [process.env.CONTACT_EMAIL_TO],
-        subject: `Richiesta di visita: ${name}`,
+        subject: `Richiesta di chiamata: ${name}`,
         text,
       }),
       cache: "no-store",

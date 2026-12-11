@@ -14,7 +14,7 @@
   "home": {
     "title": "Ci prendiamo cura di chi amate, ogni giorno, come in famiglia.",
     "subtitle": "Una casa dove sentirsi accolti, con medici e infermieri ogni giorno.",
-    "ctaPrimary": "Prenota una visita",
+    "ctaPrimary": "Richiedi una chiamata",
     "ctaSecondary": "Chiamaci",
     "about": {
       "title": "Chi siamo",
@@ -71,7 +71,7 @@
         },
         {
           "title": "Domanda",
-          "text": "Con l'ASP o in privato: vi aiutiamo con i documenti."
+          "text": "Con il servizio sanitario pubblico o in privato: vi aiutiamo con i documenti."
         },
         {
           "title": "Accoglienza",
@@ -184,7 +184,7 @@
     "back": "Torna alla home",
     "call": "Chiama",
     "callUs": "Chiamaci",
-    "book": "Prenota una visita",
+    "book": "Richiedi una chiamata",
     "info": "Richiedi informazioni",
     "howTo": "Scopri come si entra",
     "more": "Scopri la residenza",
@@ -204,7 +204,7 @@
       },
       {
         "dt": "Come si entra",
-        "dd": "Con l’ASP o in privato"
+        "dd": "Con il servizio sanitario pubblico o in privato"
       },
       {
         "dt": "Qualità",
@@ -265,11 +265,12 @@
       "contacts": "Contatti",
       "work": "Lavora con noi",
       "residence": "La residenza",
-      "workText": "Cerchiamo infermieri e OSS che vogliono lavorare in una comunità dove ogni ospite è conosciuto per nome."
+      "workText": "Cerchiamo infermieri e OSS che vogliono lavorare in una comunità dove ogni ospite è conosciuto per nome.",
+      "newTab": " (si apre in una nuova scheda)"
     },
     "visit": {
-      "title": "Prenota una visita",
-      "lead": "Lasciate un recapito: vi richiamiamo per fissare il giorno. Venite a vedere camere e spazi, e conoscete chi lavora qui.",
+      "title": "Richiedi una chiamata",
+      "lead": "Lasciate un recapito e vi richiamiamo noi, senza impegno: rispondiamo alle vostre domande e, se vorrete, fissiamo insieme una visita alla residenza.",
       "formTitle": "Vi richiamiamo noi",
       "health": "Non scrivete qui informazioni sulla salute: ne parliamo a voce.",
       "name": "Nome e cognome",
@@ -283,21 +284,21 @@
         "Indifferente"
       ],
       "consent": "Ho letto l’<link>informativa privacy</link> e accetto di essere ricontattato.",
-      "submit": "Richiedi la visita",
+      "submit": "Richiedi la chiamata",
       "callNow": "Preferite parlare subito?",
       "callNowLink": "Chiamate lo 0968 754280",
       "steps": [
         {
           "t": "1 · Prima telefonata",
-          "d": "Ci raccontate la situazione."
+          "d": "Siete qui: ci raccontate la situazione."
         },
         {
           "t": "2 · Visita",
-          "d": "Siete qui."
+          "d": "Se volete, venite a vedere la residenza."
         },
         {
           "t": "3 · Domanda",
-          "d": "Con l’ASP o in privato."
+          "d": "Con il servizio sanitario pubblico o in privato."
         },
         {
           "t": "4 · Accoglienza",
@@ -308,12 +309,12 @@
       "errPhone": "Scrivete un numero di telefono valido.",
       "errConsent": "Per richiamarvi ci serve il vostro consenso.",
       "errSend": "Non siamo riusciti a inviare la richiesta. Riprovate tra poco, oppure chiamateci allo 0968 754280.",
-      "offTitle": "Prenotate la visita al telefono",
-      "offText": "Chiamateci: fissiamo insieme il giorno e l’ora che vi sono più comodi."
+      "offTitle": "Chiamateci per informazioni",
+      "offText": "Rispondiamo alle vostre domande e, se volete, fissiamo insieme una visita alla residenza."
     },
     "thanks": {
       "title": "Grazie, vi richiamiamo noi",
-      "text": "Abbiamo ricevuto la richiesta. Vi telefoniamo per fissare il giorno della visita, nella fascia oraria che avete scelto.",
+      "text": "Abbiamo ricevuto la richiesta. Vi telefoniamo nella fascia oraria che avete scelto per rispondere alle vostre domande; se vorrete, fisseremo insieme una visita.",
       "where": "Dove",
       "any": "Per qualsiasi cosa",
       "slot": "Fascia scelta"

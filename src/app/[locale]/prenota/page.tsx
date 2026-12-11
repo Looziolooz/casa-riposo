@@ -40,7 +40,7 @@ export default async function PrenotaPage() {
           </div>
           <ol className="v-steps">
             {steps.map((s, i) => (
-              <li key={s.t} className={i === 1 ? "is-on" : undefined}>
+              <li key={s.t} className={i === 0 ? "is-on" : undefined}>
                 <b>{s.t}</b>
                 <span>{s.d}</span>
               </li>
