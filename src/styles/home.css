@@ -292,28 +292,29 @@
   overflow: hidden;
   background: #163a2d;
 }
-/* Etichetta sulle immagini generate con IA (AI Act, art. 50): discreta ma leggibile */
-/* Avviso IA (AI Act, art. 50): bollino col verde del logo e "AI*", spiegato dalla nota .h-ai-note in fondo alla home */
+/* Avviso IA (AI Act, art. 50): bollino "AI*" spiegato dalla nota .h-ai-note in fondo alla home.
+   Discreto ma non mimetizzato: solo la scritta, con un'ombra morbida che la tiene leggibile anche sui fondi chiari. */
 .r-ai-tag {
   position: absolute;
   right: 12px;
-  bottom: 12px;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: #0d7045;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
-  color: #ffffff;
-  font-size: 10px;
+  bottom: 10px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 11px;
   line-height: 1;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  letter-spacing: 0.03em;
   text-decoration: none;
+  text-shadow:
+    0 0 2px rgba(0, 0, 0, 0.55),
+    0 1px 4px rgba(0, 0, 0, 0.45);
 }
 .r-page .r-ai-tag {
-  color: #ffffff;
+  color: rgba(255, 255, 255, 0.92);
+}
+.r-ai-tag:hover,
+.r-ai-tag:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 /* Si avvicina a "Venite a conoscerci", che ha 150px di spazio sotto (64px su mobile) */
 .h-ai-note {
