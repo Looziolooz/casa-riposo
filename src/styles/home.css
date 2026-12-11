@@ -587,7 +587,8 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* 8 ruoli + il riquadro verde = 9: tre righe piene da tre */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 .h-team__role {
@@ -651,6 +652,11 @@
 @media (max-width: 1099px) {
   .h-team__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* Su due colonne il riquadro verde resterebbe solo: prende tutta la riga */
+  .h-team__role--green {
+    grid-column: 1 / -1;
+    min-height: 0;
   }
 }
 

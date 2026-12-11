@@ -162,3 +162,17 @@ sinistra era di fronte: **volto sfumato a mano** (`pasti-2-sfumato.png`).
 
 Se cambia la foto dell'apertura, la mappa va rigenerata: il CLI non legge i `.webp`, quindi serve una
 copia `.png` della foto, poi si rinomina l'output in `<foto>.depth.png` accanto all'originale.
+
+## Caratteri (2026-12-11)
+
+Scaricati dalla CSS API di Google Fonts (sottoinsieme latin, woff2) e serviti in locale con `next/font/local`
+da `src/fonts/`. Licenza SIL Open Font License 1.1 per entrambi.
+
+| File | Carattere |
+|---|---|
+| `src/fonts/familjen-grotesk-latin-var.woff2` | Familjen Grotesk, variabile 500–700 (titoli) |
+| `src/fonts/atkinson-hyperlegible-latin-400.woff2` / `-700.woff2` | Atkinson Hyperlegible 400 e 700 (testo) |
+
+Prima erano caricati con `next/font/google`, ma Turbopack 15.5 va in errore («next/font/google queries
+have exactly one entry») quando Google risponde con URL `l/font?kit=…&skey=…`: si rompeva il dev e
+si sarebbe rotto anche il build su Vercel.

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Atkinson_Hyperlegible, Familjen_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -11,15 +11,21 @@ import "../globals.css";
 
 // Caratteri del walkthrough: Atkinson Hyperlegible per il testo (leggibile per chi vede meno),
 // Familjen Grotesk per i titoli (Creative Direction, slide 05).
-const body = Atkinson_Hyperlegible({
+// File locali (sottoinsieme latin di Google Fonts, OFL) invece di next/font/google: Turbopack 15.5
+// va in errore quando Google risponde con URL "l/font?kit=…&skey=…", e romperebbe anche il build.
+const body = localFont({
   variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "700"],
+  display: "swap",
+  src: [
+    { path: "../../fonts/atkinson-hyperlegible-latin-400.woff2", weight: "400", style: "normal" },
+    { path: "../../fonts/atkinson-hyperlegible-latin-700.woff2", weight: "700", style: "normal" },
+  ],
 });
-const display = Familjen_Grotesk({
+const display = localFont({
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  display: "swap",
+  src: "../../fonts/familjen-grotesk-latin-var.woff2",
+  weight: "500 700",
 });
 
 export const metadata: Metadata = {

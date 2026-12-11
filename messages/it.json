@@ -215,7 +215,7 @@
     "swipe": "Scorrete di lato →",
     "team": {
       "title": "L’équipe",
-      "intro": "Sette figure professionali lavorano insieme intorno a ogni ospite.",
+      "intro": "Otto figure professionali lavorano insieme intorno a ogni ospite.",
       "meet": {
         "title": "Conoscete chi lavora qui",
         "text": "Durante la visita vi presentiamo le persone che seguiranno il vostro familiare."
@@ -223,7 +223,11 @@
       "people": [
         {
           "role": "Direttore sanitario",
-          "what": "Coordina l’équipe e i piani di cura"
+          "what": "Responsabile dell’organizzazione e dei protocolli sanitari"
+        },
+        {
+          "role": "Medico geriatra",
+          "what": "Referente clinico degli ospiti e dei piani individualizzati (PAI)"
         },
         {
           "role": "Infermieri",
