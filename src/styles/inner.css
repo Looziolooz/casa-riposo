@@ -167,6 +167,12 @@
   outline: 3px solid #0d7045;
   outline-offset: 2px;
 }
+.v-privacy {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #44564b;
+}
 .v-consent {
   display: flex;
   gap: 12px;
@@ -417,6 +423,7 @@
   color:#44564b;
   font-size:17px;
 }
+.l-item p + p{margin-top:8px}
 
 @media (max-width: 767px) {
   .g-head{padding:14px 16px}

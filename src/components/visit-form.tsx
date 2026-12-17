@@ -82,6 +82,8 @@ export function VisitForm() {
         </label>
       </div>
 
+      <p className="v-privacy">{t("privacyNote")}</p>
+
       <label className="v-consent" htmlFor="v-consent">
         <input
           id="v-consent"

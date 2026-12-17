@@ -100,26 +100,72 @@
   },
   "privacy": {
     "title": "Privacy",
-    "intro": "Informativa sul trattamento dei dati personali ai sensi del Regolamento UE 2016/679 (GDPR).",
+    "intro": "Informativa sul trattamento dei dati personali ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR).",
     "sections": [
       {
-        "heading": "Informativa",
+        "heading": "Chi tratta i vostri dati",
         "items": [
           {
             "title": "Titolare del trattamento",
-            "text": "[Da confermare]"
+            "text": "V. Paone & C. S.a.s. – Residenza per anziani San Francesco di Paola, Contrada Vallini, 88025 Maida (CZ). P.IVA 02580580799. Email casaprotettamaida@gmail.com, telefono 0968 754280, PEC residenzasanfrancesco@pec.it."
+          }
+        ]
+      },
+      {
+        "heading": "Quali dati raccogliamo e perché",
+        "items": [
+          {
+            "title": "Richiesta di chiamata dal sito",
+            "text": "Nome e cognome, numero di telefono e fascia oraria in cui preferite essere richiamati. Li usiamo solo per richiamarvi, rispondere alle vostre domande e, se lo vorrete, fissare una visita alla residenza. Base giuridica: la vostra richiesta, cioè misure precontrattuali adottate su vostra domanda (art. 6, par. 1, lett. b GDPR). Il modulo non chiede informazioni sulla salute: vi chiediamo di non scriverle e di parlarne a voce."
           },
           {
-            "title": "Responsabile della protezione dei dati (DPO)",
-            "text": "[Da confermare]"
+            "title": "Telefonate ed email",
+            "text": "Se ci chiamate o ci scrivete, usiamo i vostri recapiti e quello che ci raccontate solo per rispondervi. Base giuridica: la vostra richiesta (art. 6, par. 1, lett. b GDPR)."
           },
           {
-            "title": "Dati raccolti e finalità",
-            "text": "[Testo da redigere con il consulente privacy della struttura]"
+            "title": "Candidature",
+            "text": "Se ci inviate il curriculum, lo usiamo solo per valutare la candidatura. Base giuridica: misure precontrattuali (art. 6, par. 1, lett. b GDPR e art. 111-bis del Codice privacy). Vi chiediamo di non inserire nel curriculum dati sulla salute o altri dati particolari, se non sono necessari."
           },
           {
-            "title": "Diritti dell'interessato",
-            "text": "[Testo da redigere con il consulente privacy della struttura]"
+            "title": "Navigazione del sito",
+            "text": "Il servizio che ospita il sito registra in automatico alcuni dati tecnici (indirizzo IP, tipo di browser, pagina richiesta, data e ora) per far funzionare il sito e proteggerlo da abusi. Non li usiamo per identificarvi né per statistiche. Base giuridica: legittimo interesse del titolare alla sicurezza del sito (art. 6, par. 1, lett. f GDPR)."
+          },
+          {
+            "title": "Mappa di Google",
+            "text": "La mappa nella sezione «Dove siamo» si carica solo se premete «Mostra la mappa di Google». Da quel momento Google Ireland Limited riceve dati tecnici della vostra navigazione, come l'indirizzo IP, e li tratta come titolare autonomo secondo la propria informativa (policies.google.com/privacy)."
+          },
+          {
+            "title": "Link a Facebook e alle recensioni Google",
+            "text": "Sono semplici collegamenti: il sito non carica pulsanti o contenuti di Facebook e di Google finché non li aprite. Quando li aprite, siete sui loro siti e valgono le loro informative."
+          }
+        ]
+      },
+      {
+        "heading": "Come li trattiamo",
+        "items": [
+          {
+            "title": "È obbligatorio darci i dati?",
+            "text": "No. Senza nome e numero di telefono, però, non possiamo richiamarvi: in quel caso potete sempre telefonarci allo 0968 754280."
+          },
+          {
+            "title": "Per quanto tempo li conserviamo",
+            "text": "Richieste di chiamata: 12 mesi dalla richiesta, poi le cancelliamo. Se la persona entra in struttura, i dati passano nella documentazione dell'ospite e seguono le sue regole di conservazione.\nCurriculum: 12 mesi dall'invio.\nDati tecnici di navigazione: al massimo un giorno, poi il servizio che ospita il sito li cancella in automatico.\nCopia tecnica delle richieste presso il servizio che le consegna via email: 30 giorni, poi viene cancellata in automatico."
+          },
+          {
+            "title": "Chi riceve i dati",
+            "text": "I dati li trattano il personale della struttura autorizzato e questi fornitori, che agiscono per nostro conto:\nchi sviluppa e cura la manutenzione del sito per conto della struttura;\nVercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, Stati Uniti: ospita il sito;\nPlus Five Five, Inc. (servizio «Resend»), 2261 Market Street #5039, San Francisco, CA 94114, Stati Uniti: consegna alla nostra casella email le richieste inviate dal modulo, da server in Europa (Irlanda);\nGoogle Ireland Limited: fornisce la casella email su cui riceviamo le richieste.\nNon vendiamo i dati e non li usiamo per pubblicità o profilazione. Non prendiamo decisioni automatizzate."
+          },
+          {
+            "title": "Trasferimenti fuori dall'Unione europea",
+            "text": "Vercel Inc. e Plus Five Five, Inc. (Resend) sono società statunitensi. Entrambe aderiscono all'EU-U.S. Data Privacy Framework, che la Commissione europea ha riconosciuto adeguato con la decisione del 10 luglio 2023. I contratti con entrambe prevedono inoltre le clausole contrattuali standard approvate dalla Commissione (decisione 2021/914)."
+          },
+          {
+            "title": "I vostri diritti",
+            "text": "Potete chiederci in qualsiasi momento di accedere ai vostri dati, correggerli, cancellarli, limitarne l'uso, opporvi al trattamento e riceverli in un formato leggibile (articoli 15-22 GDPR). Basta scrivere a casaprotettamaida@gmail.com o telefonare allo 0968 754280: rispondiamo entro un mese.\nSe pensate che il trattamento non rispetti la legge, potete presentare reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it)."
+          },
+          {
+            "title": "Aggiornamenti",
+            "text": "Ultimo aggiornamento: 17 dicembre 2026."
           }
         ]
       }
@@ -127,18 +173,26 @@
   },
   "cookie": {
     "title": "Cookie",
-    "intro": "Informazioni sui cookie utilizzati da questo sito.",
+    "intro": "Questo sito non usa cookie propri, né cookie di profilazione o di statistica.",
     "sections": [
       {
         "heading": "Cookie policy",
         "items": [
           {
-            "title": "Cookie tecnici",
-            "text": "[Elenco da completare]"
+            "title": "Questo sito non usa cookie",
+            "text": "Il sito non installa cookie propri, né cookie di profilazione o di statistica. Non usiamo strumenti di analisi delle visite."
           },
           {
-            "title": "Cookie di terze parti",
-            "text": "Google Maps (Google Ireland Limited). La mappa nella sezione «Dove siamo» si carica solo se premete «Mostra la mappa di Google»: da quel momento Google riceve il vostro indirizzo IP e può impostare i propri cookie, secondo la sua informativa (policies.google.com/privacy). La scelta resta salvata in questo browser; per revocarla cancellate i dati del sito dalle impostazioni del browser."
+            "title": "La vostra scelta sulla mappa",
+            "text": "Se premete «Mostra la mappa di Google», il vostro browser ricorda la scelta in un'area di memoria chiamata localStorage, così alla visita successiva la mappa si carica subito. È un'informazione tecnica, non vi identifica e resta sul vostro dispositivo. Potete cancellarla dalle impostazioni del browser, alla voce dei dati dei siti."
+          },
+          {
+            "title": "Contenuti di altri servizi",
+            "text": "Google Maps (Google Ireland Limited): solo dopo che avete premuto il pulsante per vedere la mappa. Da quel momento Google riceve il vostro indirizzo IP e può impostare i propri cookie, secondo la sua informativa (policies.google.com/privacy).\nI link a Facebook e alle recensioni Google non caricano nulla finché non li aprite."
+          },
+          {
+            "title": "Perché non vedete un banner",
+            "text": "Il banner dei cookie serve quando un sito usa cookie di profilazione o di terze parti senza che l'utente lo chieda. Qui non succede: la mappa di Google si carica solo su vostra scelta esplicita."
           }
         ]
       }
@@ -283,6 +337,7 @@
         "Pomeriggio",
         "Indifferente"
       ],
+      "privacyNote": "Usiamo nome e telefono solo per richiamarvi e rispondere alle vostre domande. Titolare del trattamento è V. Paone & C. S.a.s. Non cediamo i vostri dati a nessuno e non li usiamo per pubblicità. Trovate tutti i dettagli nell’informativa privacy.",
       "consent": "Ho letto l’<link>informativa privacy</link> e accetto di essere ricontattato.",
       "submit": "Richiedi la chiamata",
       "callNow": "Preferite parlare subito?",
