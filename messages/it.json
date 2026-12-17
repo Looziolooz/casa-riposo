@@ -320,7 +320,8 @@
       "work": "Lavora con noi",
       "residence": "La residenza",
       "workText": "Cerchiamo infermieri e OSS che vogliono lavorare in una comunità dove ogni ospite è conosciuto per nome.",
-      "newTab": " (si apre in una nuova scheda)"
+      "newTab": " (si apre in una nuova scheda)",
+      "credit": "Realizzazione e manutenzione del sito: <link>Lorenzo Dastoli</link>"
     },
     "visit": {
       "title": "Richiedi una chiamata",

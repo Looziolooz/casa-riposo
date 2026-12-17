@@ -43,6 +43,11 @@ export async function SiteFooter() {
         </div>
         <div className="f-foot__bottom">
           <span>{site.legalName}</span>
+          <span className="f-foot__credit">
+            {t.rich("ui.footer.credit", {
+              link: (chunks) => <a href="https://lorenzodastoli.it/">{chunks}</a>,
+            })}
+          </span>
           <ul>
             <li>
               <Link href="/privacy">{t("nav.privacy")}</Link>
